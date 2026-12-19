@@ -32,15 +32,30 @@ jobs:
             --exclude 'tools' --exclude 'README.md' --exclude '_site' ./ _site/
 
       - name: Check every page and local link
+        shell: python
         run: |
-          for page in index.html privacy/index.html support/index.html 404.html; do
-            test -s "_site/$page" || { echo "Missing $page"; exit 1; }
-          done
-          grep -ohE '(href|src|poster)="/[^"#?]*' _site/index.html _site/privacy/index.html _site/support/index.html _site/404.html \
-            | sed -E 's/^[a-z]+="//' | sort -u | while read -r path; do
-              case "$path" in */) target="_site${path}index.html" ;; *) target="_site${path}" ;; esac
-              test -e "$target" || { echo "Broken link: $path"; exit 1; }
-            done
+          import pathlib, re, sys
+          site = pathlib.Path("_site").resolve()
+          pages = ["index.html", "privacy/index.html", "support/index.html", "404.html"]
+          broken = []
+          for page in pages:
+              path = site / page
+              if not path.is_file() or path.stat().st_size == 0:
+                  broken.append(f"missing page {page}")
+                  continue
+              # The 404 page sets its own base, so it is checked from the site's root.
+              here = site if page == "404.html" else path.parent
+              for link in re.findall(r'(?:href|src|poster)="([^"#?]+)', path.read_text()):
+                  if re.match(r"[a-z]+:", link) or link.startswith("//"):
+                      continue
+                  target = (site / link.lstrip("/")) if link.startswith("/") else (here / link)
+                  target = target.resolve()
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.exists():
+                      broken.append(f"{page}: {link}")
+          print("\n".join(broken) or "Every page and local link is in place.")
+          sys.exit(1 if broken else 0)
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

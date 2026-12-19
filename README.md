@@ -21,13 +21,15 @@ The website for PaintPress, a paint-by-numbers game for iPhone and iPad made fro
 
 Every push to `main` publishes the site with GitHub Actions. The workflow copies the site into `_site`, leaving out `tools/`, this README and the workflow itself, checks that every page exists and every local link and picture resolves, and deploys to GitHub Pages. A broken link stops the deploy.
 
+Every local link is relative, so the same files work at the project address, `https://<owner>.github.io/paintpress-site/`, and at the domain. The 404 page is served for any missing address, so it sets its own base for either one. Keep new links relative: `assets/…` from the home page, `../assets/…` from a page in a folder.
+
 Once, when the repository is created:
 
-1. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
-2. Under **Custom domain**, enter `paintpress.app` and turn on **Enforce HTTPS** once the certificate is issued.
-3. At the domain registrar, point the apex domain at GitHub Pages with four `A` records, `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and optionally four `AAAA` records, `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`. Add a `CNAME` record for `www` pointing at `<owner>.github.io`.
+1. Push `main`. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The site appears at the project address after the first run.
+2. When `paintpress.app` is registered, enter it under **Custom domain** and turn on **Enforce HTTPS** once the certificate is issued.
+3. At the registrar, point the apex domain at GitHub Pages with four `A` records, `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and optionally four `AAAA` records, `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`. Add a `CNAME` record for `www` pointing at `<owner>.github.io`.
 
-If the domain changes, update `CNAME`, every `canonical`, `og:url`, `og:image` and JSON-LD address, `sitemap.xml`, `robots.txt` and `llms.txt`.
+With a workflow publishing the site, GitHub reads the custom domain from Settings, not from the `CNAME` file, which is kept as a record of the domain. If the domain changes, update `CNAME`, every `canonical`, `og:url`, `og:image` and JSON-LD address, `sitemap.xml`, `robots.txt` and `llms.txt`. Until the domain works, links shared from the project address show no share picture, because the share tags name the domain.
 
 ## When the app is on the App Store
 
@@ -67,8 +69,10 @@ chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 Save both as JPEGs over the old ones.
 
-To look at it on this computer:
+To look at it on this computer, at the root and under the project path:
 
 ```sh
 python3 -m http.server 8765
 ```
+
+Open `http://localhost:8765/`. To try the project path, serve the folder above it and open `http://localhost:8765/paintpress-site/`.

@@ -428,7 +428,7 @@
   for (const b of buttons) {
     b.addEventListener("click", () => {
       for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
-      const src = `/assets/styles/${b.dataset.style}.jpg`;
+      const src = `assets/styles/${b.dataset.style}.jpg`;
       const next = new Image();
       next.src = src;
       print.classList.add("fading");

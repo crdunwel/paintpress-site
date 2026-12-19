@@ -2,7 +2,7 @@
    a strip of numbered paint pots, and plain paper for everything else. */
 @font-face {
   font-family: "Lilita One";
-  src: url("/assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+  src: url("assets/fonts/LilitaOne-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
