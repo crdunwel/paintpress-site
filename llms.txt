@@ -1,0 +1,23 @@
+# PaintPress
+
+> PaintPress is a paint-by-numbers game for iPhone and iPad made from your own photos. It converts a photo into numbered spaces on the device. Pick a color, tap a matching space and watch the paint spread. Nothing is uploaded.
+
+- Platforms: iPhone and iPad, iOS 18 or iPadOS 18 or later.
+- Status: coming soon to the App Store.
+- Price: free to download. Every gallery picture and the first three personal photos are free. PaintPress Premium is one payment of $4.99 that unlocks every photo. No subscription and no ads.
+- Paces: Easy (about 100 spaces and 12 colors), Medium (about 350 spaces and 28 colors) and Hard (about 900 spaces and 48 colors), or any count from 50 to 1,500 spaces and 8 to 75 colors.
+- Finishes: Natural, Impasto, Watercolor, Oil Painting, Gouache, Soft Pastel, Colored Pencil, Ink & Wash, Palette Knife, Pointillism and Vintage Poster.
+- Help while painting: the question mark stripes every matching space, Find moves to the nearest one, an arrow at the edge points to matches out of view, and holding a space picks up its color.
+- When a picture is finished it repaints itself in the order it was painted. It can be shared as a picture, a video or a GIF, or saved to Photos.
+- A Home Screen widget, Your painting, shows the painting in progress.
+- Privacy: photos are converted on the device and never uploaded. No account, no ads, no tracking, no analytics.
+
+## Pages
+
+- [Home](https://paintpress.app/)
+- [Privacy policy](https://paintpress.app/privacy/)
+- [Support](https://paintpress.app/support/)
+
+## Contact
+
+clayton@platypus.earth
