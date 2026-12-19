@@ -2,24 +2,23 @@
 
 The website for PaintPress, a paint-by-numbers game for iPhone and iPad made from your own photos. Plain HTML, CSS and one small script. No build step, no cookies, no analytics, and nothing loaded from other companies.
 
-- `index.html`: the home page. The hero is a picture you can paint: it paints itself slowly until a visitor taps it.
+- `index.html`: the home page. The hero is a phone: a camera roll scrolls by, one photo is picked, traced into numbered spaces and painted. Below it is the App Store button.
 - `privacy/`: the privacy policy, the address given in App Store Connect. Its sections match the Privacy page in the app sentence for sentence where they cover the same thing. Change both together.
 - `support/`: answers and how to get in touch, the support address for App Store Connect.
 - `404.html`: shown for any address that does not exist.
-- `styles.css`: the look of a paint-by-numbers kit. The hero and the close sit on a deep green box with a linen texture, the picture is a canvas board, and the paints are glossy pots like the app's wells. Everything else is plain paper. `site.js`: the hero painting, and films that play only while on screen.
+- `styles.css`: the look of a paint-by-numbers kit. The hero and the close sit on a deep green box with a linen texture and a faint wall of photos. The App Store button is coral, raised, with a light that passes over it. Everything else is plain paper.
 - `assets/fonts/`: Lilita One, the app's numerals, with its licence.
-- `assets/video/`: four films recorded from the app on the iPhone simulator, each with a poster frame. `assets/shots/`: screenshots. `assets/styles/`: the eleven Art Style samples from the app, shown one at a time. `assets/steps/`: Riviera as a photo, as numbered spaces and as a finished Medium painting, taken from the app.
+- `assets/video/`: four films recorded from the app on the iPhone simulator, each with a poster frame. `assets/shots/`: screenshots. `assets/styles/`: the eleven Art Style samples from the app, shown one at a time. `assets/hero/`: Scout as a photo, as the numbered outline and as the finished Easy painting, captured from the app. `assets/roll/`: camera-roll thumbnails cropped from the CC0 gallery photographs.
 - `assets/share/`: `wide.jpg` (1200 x 630) is the only picture each page's tags name, so Messages shows it whole. `square.jpg` is for posting by hand. `source.html` is the page they are pictures of.
 - `robots.txt`, `sitemap.xml`: for search engines. Change `lastmod` when a page changes.
 - `llms.txt`: the same facts in plain Markdown for AI assistants. Keep it true when the app changes.
 - `site.webmanifest`: the name and icons for a browser that saves the site.
 - `CNAME`: the domain, `paintpress.app`. `.nojekyll`: serve the files as they are.
-- `tools/hero.py`: draws the hero picture. Not published.
 - `.github/workflows/pages.yml`: publishes the site on every push to `main`.
 
 ## Publishing
 
-Every push to `main` publishes the site with GitHub Actions. The workflow copies the site into `_site`, leaving out `tools/`, this README and the workflow itself, checks that every page exists and every local link and picture resolves, and deploys to GitHub Pages. A broken link stops the deploy.
+Every push to `main` publishes the site with GitHub Actions. The workflow copies the site into `_site`, leaving out this README and the workflow itself, checks that every page exists and every local link and picture resolves, and deploys to GitHub Pages. A broken link stops the deploy.
 
 Every local link is relative, so the same files work at the project address, `https://<owner>.github.io/paintpress-site/`, and at the domain. The 404 page is served for any missing address, so it sets its own base for either one. Keep new links relative: `assets/…` from the home page, `../assets/…` from a page in a folder.
 
@@ -42,7 +41,7 @@ The app has no App Store address yet. Each page says "Coming soon". When it is a
 
 ## The pictures
 
-The films and screenshots are from the app's own gallery pictures, which are CC0 photographs, never from a private photo. If the gallery changes and Riviera leaves it, record the films again from a picture that stays. The conversion film is trimmed while the app prepares the paper. Everything else plays at the speed it was recorded.
+The films and screenshots are from the app's own gallery pictures, which are CC0 photographs, never from a private photo. If the gallery changes and Riviera or Scout leaves it, record the films or the hero pictures again from a picture that stays. Scout's three hero pictures are the photo cropped as the app frames it, the painting screen at Easy with nothing filled, and the finished painting, each cut to the picture's square. The conversion film is trimmed while the app prepares the paper. Everything else plays at the speed it was recorded.
 
 To record a film, run the app on a simulator with `-testing`, which uses an empty library, and record with `xcrun simctl io <device> recordVideo --codec=h264 film.mov`. Convert to a constant 30 frames a second at 590 pixels wide before cutting, because the simulator records only when the screen changes:
 
@@ -50,14 +49,6 @@ To record a film, run the app on a simulator with `-testing`, which uses an empt
 ffmpeg -i film.mov -vf "fps=30,scale=590:-2:flags=lanczos" -c:v libx264 -crf 16 cfr.mp4
 ffmpeg -i cfr.mp4 -c:v libx264 -preset slow -crf 27 -movflags +faststart -an assets/video/name.mp4
 ```
-
-To draw the hero picture again after changing `tools/hero.py`, which needs numpy and Pillow on this computer:
-
-```sh
-python3 tools/hero.py
-```
-
-It writes the picture into `index.html` and `assets/share/source.html`, and refuses a scene with a space too small to number.
 
 To make the share pictures again:
 

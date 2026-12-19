@@ -87,184 +87,141 @@ b { font-weight: 700; }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 4.3Q43-.7 98 1L95 3 100 4.7 88 6.4Q45 5.7 2.5 10L8 7.4 0 8Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-/* ---------- The hero ---------- */
+/* ---------- The hero: a camera roll, one photo, a painting ---------- */
 
-.hero { text-align: center; padding-block: clamp(36px, 6vw, 72px) clamp(56px, 8vw, 96px); }
-.hero h1 {
-  font-size: clamp(2.5rem, 6.4vw, 5.2rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  max-width: 13em;
-  margin-inline: auto;
-}
-.hero .lede { color: var(--on-box-muted); margin: 0 auto clamp(32px, 5vw, 52px); }
+.hero-box { position: relative; overflow: hidden; }
+.hero-box > * { position: relative; }
 
-/* The canvas board, propped on the easel. */
-.easel { margin: 0 auto; max-width: 880px; }
-.easel-top {
-  display: flex; align-items: center; gap: 14px;
-  margin: 0 auto 12px;
-  color: var(--on-box);
-}
-.count { font: 400 1.25rem/1 var(--numerals); font-variant-numeric: tabular-nums; min-width: 4.4em; text-align: left; letter-spacing: 0.01em; }
-.count span { color: var(--on-box-muted); }
-.meter { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-.meter span { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--coral), var(--ochre), var(--lagoon)); transition: width 0.5s ease; }
-.round {
-  width: 42px; height: 42px; flex: none;
-  border: 0; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12); color: var(--on-box);
-  font: 400 1.25rem/1 var(--numerals);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
-  cursor: pointer;
-}
-.round[aria-pressed="true"] { background: var(--on-box); color: var(--box); }
-
-.canvas {
-  position: relative;
-  padding: clamp(8px, 1.4vw, 14px);
-  background: #f6efe0;
-  border-radius: 6px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 -2px 0 rgba(0, 0, 0, 0.08) inset,
-    0 40px 60px -30px rgba(0, 0, 0, 0.6),
-    0 12px 24px -12px rgba(0, 0, 0, 0.35);
-}
-.board { width: 100%; height: auto; border-radius: 2px; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-.board:focus { outline: none; }
-.board .paper { fill: var(--canvas); }
-.board .space {
-  fill: var(--canvas);
-  stroke: rgba(17, 50, 50, 0.34);
-  stroke-width: 1;
-  stroke-linejoin: round;
-  transition: fill 0.45s ease, stroke 0.6s ease;
-  cursor: pointer;
-}
-.board .space.painted { stroke: var(--paint); fill: var(--paint); stroke-width: 1.2; }
-.board .space.match:not(.painted) { animation: tint 3.2s ease-in-out infinite; }
-.board .space.striped:not(.painted) { fill: url(#stripes); animation: none; }
-.board .space:focus { outline: none; }
-.board .space:focus-visible { stroke: var(--coral); stroke-width: 3; }
-.board .wash { pointer-events: none; }
-.board .wash circle { transform-box: fill-box; transform-origin: center; animation: spread var(--spread, 0.7s) cubic-bezier(0.2, 0.7, 0.25, 1) both; }
-.num {
-  font-family: var(--numerals);
-  fill: rgba(17, 50, 50, 0.62);
-  text-anchor: middle;
-  dominant-baseline: central;
+/* A wall of photos behind everything: the camera roll nobody scrolls back through. */
+.wall {
+  position: absolute !important; inset: -30px -40px 0;
+  overflow: hidden;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); align-content: start; gap: 6px;
+  opacity: 0.17;
+  filter: saturate(0.75) blur(0.6px);
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 52%, transparent 34%, rgba(0, 0, 0, 0.9) 78%), linear-gradient(transparent 6%, #000 22%, #000 82%, transparent);
+          mask-image: radial-gradient(62% 58% at 50% 52%, transparent 34%, rgba(0, 0, 0, 0.9) 78%), linear-gradient(transparent 6%, #000 22%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
   pointer-events: none;
-  transform-box: fill-box; transform-origin: center;
-  transition: opacity 0.3s ease, fill 0.3s ease;
 }
-.num.selected { fill: var(--ink); }
-.num.gone { opacity: 0; }
-.num.nudge { animation: nudge 0.42s ease; }
-.board.replaying .num, .board.finished .num { opacity: 0; }
-.board.finished .space.painted, .board.replaying .space.painted { stroke-width: 1.6; }
+.wall img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 
-@keyframes spread { from { transform: scale(0); } to { transform: scale(1); } }
-@keyframes tint { 0%, 100% { fill: var(--canvas); } 50% { fill: #ebeae4; } }
-@keyframes nudge { 0%, 100% { transform: none; } 30% { transform: translateX(-3px); } 60% { transform: translateX(3px); } }
+.hero { text-align: center; padding-block: clamp(20px, 4vw, 48px) clamp(56px, 7vw, 88px); }
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.25em;
+}
+.hero .lede { color: var(--on-box-muted); margin: 0 auto clamp(26px, 4vw, 40px); max-width: 34rem; }
 
-.brush {
-  position: absolute; left: 0; top: 0;
-  width: 34px; height: 34px; margin: 2px 0 0 4px;
-  pointer-events: none; opacity: 0;
-  transition: transform 0.55s cubic-bezier(0.35, 0, 0.2, 1), opacity 0.4s ease;
+/* The phone in the middle of the stage. */
+.stage { margin: 0 auto; width: clamp(236px, 22vw, 272px); }
+.device {
+  padding: 9px;
+  border-radius: 48px;
+  background: linear-gradient(150deg, #34413f, #0d1615 60%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 50px 80px -40px rgba(0, 0, 0, 0.7), 0 20px 40px -20px rgba(0, 0, 0, 0.5);
 }
-.brush.on { opacity: 1; }
-.brush::before {
-  content: ""; position: absolute; inset: 0;
-  border-radius: 50% 50% 50% 8%;
-  background: var(--brush, var(--coral));
-  box-shadow: 0 6px 14px -4px rgba(17, 50, 50, 0.5), inset -3px -4px 0 rgba(0, 0, 0, 0.1), inset 3px 3px 0 rgba(255, 255, 255, 0.4);
-  transform: rotate(-45deg) scale(0.62);
-  transition: background 0.3s ease, transform 0.18s ease;
-}
-.brush.dab::before { transform: rotate(-45deg) scale(0.5) translate(2px, 2px); }
-
-.finale {
-  position: absolute; inset: auto 14px 14px 14px;
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  padding: 14px 16px;
-  background: rgba(255, 253, 248, 0.94);
-  border-radius: 14px;
-  box-shadow: 0 10px 30px -12px rgba(17, 50, 50, 0.45);
-  color: var(--ink);
-}
-.finale[hidden] { display: none; }
-.finale p { margin: 0; font: 800 1.3rem/1 var(--serif); }
-.finale div { display: flex; gap: 8px; }
-.pill {
-  min-height: 44px; padding: 0 18px;
-  border: 0; border-radius: 22px;
-  background: var(--ocean); color: #fff;
-  font: 700 0.98rem/1 var(--rounded);
-  cursor: pointer;
-}
-.pill.quiet { background: transparent; color: var(--ocean); box-shadow: inset 0 0 0 1.5px rgba(9, 83, 79, 0.35); }
-
-/* The strip of paint pots, as glossy as the wells in the app. */
-.tray {
-  list-style: none;
-  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: clamp(4px, 1.2vw, 14px);
-  max-width: 760px;
-  margin: 26px auto 8px; padding: 0;
-}
-.tray li { display: grid; justify-items: center; gap: 6px; }
-.well {
+.screen {
   position: relative;
-  width: min(100%, 64px); aspect-ratio: 1;
-  border: 0; padding: 0;
-  border-radius: var(--blob);
-  background: radial-gradient(120% 120% at 30% 25%, color-mix(in srgb, var(--paint) 82%, #fff) 0%, var(--paint) 45%, color-mix(in srgb, var(--paint) 80%, #000) 100%);
-  box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.55), inset 0 -4px 6px rgba(0, 0, 0, 0.12);
-  color: var(--num, var(--ink));
-  font: 400 clamp(1rem, 2.6vw, 1.6rem)/1 var(--numerals);
-  cursor: pointer;
-  display: grid; place-items: center;
-  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s ease;
+  aspect-ratio: 9 / 19.5;
+  max-height: 60vh;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
 }
-.well::before {
-  content: ""; position: absolute;
-  left: 18%; top: 12%; width: 30%; height: 16%;
+.screen::before {
+  content: ""; position: absolute; z-index: 5;
+  top: 9px; left: 50%; width: 31%; height: 22px;
+  transform: translateX(-50%);
+  border-radius: 12px; background: #000;
+}
+
+.roll { position: absolute; inset: 0; padding-top: 42px; transition: opacity 0.5s ease; }
+.roll-title { margin: 0 0 8px 12px; text-align: left; font: 800 1.25rem/1 var(--rounded); color: #111; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; will-change: transform; }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.grid .pick { transition: opacity 0.2s ease; }
+
+.paint {
+  position: absolute; inset: 0;
+  background: var(--paper);
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: 44px 0 14px;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.paint.on { opacity: 1; }
+.paint-top { display: flex; align-items: baseline; justify-content: center; gap: 2px; flex-wrap: wrap; color: var(--ink); font: 400 0.95rem/1 var(--numerals); }
+.paint-top span { color: var(--muted); }
+.paint-top > i { flex-basis: 100%; height: 5px; margin: 7px 30px 0; border-radius: 3px; background: rgba(17, 50, 50, 0.1); overflow: hidden; }
+.paint-top > i > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--coral), var(--ochre), var(--lagoon)); border-radius: 3px; }
+.art { position: relative; align-self: center; aspect-ratio: 1; width: 100%; }
+.art img, .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.numbered { transition: opacity 0.6s ease; }
+.pots { display: flex; justify-content: center; gap: 4px; padding: 0 8px; }
+.mini {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: var(--blob);
+  background: radial-gradient(120% 120% at 30% 25%, color-mix(in srgb, var(--paint) 80%, #fff), var(--paint) 50%, color-mix(in srgb, var(--paint) 82%, #000));
+  color: var(--num); font: 400 0.85rem/1 var(--numerals);
+  box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.25s ease;
+}
+.mini.on { transform: translateY(-4px) scale(1.12); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
+
+/* The photo that lifts out of the grid and becomes the canvas. */
+.lift {
+  position: absolute; z-index: 3; left: 0; top: 0;
+  width: 100px; height: 100px; object-fit: cover;
+  opacity: 0; pointer-events: none;
+  transform-origin: 0 0;
+}
+.touch {
+  position: absolute; z-index: 4; left: 0; top: 0;
+  width: 30px; height: 30px; margin: -15px 0 0 -15px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.55);
-  transform: rotate(-24deg);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0; transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
 }
-.well span { position: relative; }
-.well[aria-pressed="true"] {
-  transform: translateY(-6px) scale(1.1);
-  box-shadow: 0 0 0 3px var(--box), 0 0 0 5.5px var(--on-box), 0 12px 18px -8px rgba(0, 0, 0, 0.6);
-  animation: wet 3.6s ease-in-out infinite;
-}
-.well.done { opacity: 0.45; }
-.well.done span { color: transparent; }
-.well.done span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.62em; height: 0.34em; border: solid var(--num, var(--ink)); border-width: 0 0 0.12em 0.12em; transform: translate(-50%, -70%) rotate(-45deg); }
-.well.done[aria-pressed="true"] { opacity: 1; }
-.left { font: 400 0.85rem/1 var(--numerals); color: var(--on-box-muted); font-variant-numeric: tabular-nums; }
-@keyframes wet {
-  0%, 100% { border-radius: 47% 53% 44% 56% / 56% 46% 54% 44%; }
-  50% { border-radius: 53% 47% 55% 45% / 46% 55% 45% 54%; }
-}
+.touch.on { opacity: 1; transform: scale(1); }
+.touch.press { transform: scale(0.78); }
 
-figcaption { max-width: 34rem; margin: 10px auto 0; font-size: 0.98rem; color: var(--on-box-muted); min-height: 3.2em; }
-
-.cta { margin-top: clamp(28px, 4vw, 44px); display: grid; justify-items: center; gap: 12px; }
+/* The button: coral, raised, with a light that passes over it. */
+.cta { margin-top: clamp(30px, 4.5vw, 48px); display: grid; justify-items: center; gap: 10px; }
 .cta p { margin: 0; color: var(--on-box-muted); font-size: 0.98rem; }
-.store {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 58px; padding: 0 26px;
-  border-radius: 18px;
-  background: var(--on-box); color: var(--box);
-  font: 700 1.08rem/1 var(--rounded);
+.get {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 70px; padding: 0 38px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #f2664f, var(--coral));
+  color: #fff !important;
+  font: 800 1.3rem/1 var(--rounded);
+  letter-spacing: -0.005em;
   text-decoration: none;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 0 #b83a27, 0 16px 30px -10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  animation: beckon 4.8s ease-in-out 1.6s infinite;
 }
-.store .apple { width: 22px; height: 22px; }
+.get .apple { width: 26px; height: 26px; margin-top: -3px; }
+.get::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg) translateX(-160%);
+  animation: shimmer 4.8s ease-in-out 1.2s infinite;
+}
+.get:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #b83a27, 0 20px 34px -10px rgba(0, 0, 0, 0.5); animation-play-state: paused; }
+.get:active { transform: translateY(5px); box-shadow: 0 1px 0 #b83a27, 0 8px 16px -8px rgba(0, 0, 0, 0.45); }
+.get:focus-visible { outline-color: var(--ochre); outline-offset: 5px; }
+@keyframes shimmer { 0%, 55% { transform: skewX(-18deg) translateX(-160%); } 80%, 100% { transform: skewX(-18deg) translateX(520%); } }
+@keyframes beckon { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-4px); } 82% { transform: none; } 87% { transform: translateY(-2px); } 92% { transform: none; } }
 
 /* ---------- Paper sections ---------- */
 
@@ -291,17 +248,6 @@ main > section > .wrap > h2 { max-width: 18em; }
 .triptych li:nth-child(3) img { transform: rotate(1.2deg); }
 .triptych span { font-weight: 700; }
 
-.paces {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2.4vw, 28px);
-  margin: clamp(40px, 6vw, 64px) 0 0;
-  text-align: center;
-}
-.paces div { padding-top: 18px; border-top: 2px solid var(--ink); }
-.paces dt { font: 800 1.4rem/1.1 var(--serif); margin-bottom: 8px; }
-.paces dd { margin: 0; color: var(--muted); }
-.paces dd b { display: block; font: 400 2.6rem/1 var(--numerals); color: var(--ocean); margin-bottom: 4px; }
-.note { text-align: center; color: var(--muted); margin-top: 26px; }
 
 /* The three steps, in phone frames. */
 .play { background: var(--paper-deep); }
@@ -379,7 +325,7 @@ main > section > .wrap > h2 { max-width: 18em; }
 .closing { text-align: center; padding-block: clamp(72px, 10vw, 120px) 40px; }
 .closing h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; letter-spacing: -0.025em; }
 .closing > .wrap > p { color: var(--on-box-muted); }
-.closing .store { margin: 14px 0 clamp(56px, 8vw, 88px); }
+.closing .get { margin: 18px 0 clamp(56px, 8vw, 88px); }
 .closing nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-weight: 700; margin-bottom: 18px; }
 .closing .fine { font-size: 0.86rem; color: rgba(251, 248, 239, 0.55); max-width: 46rem; margin: 0 auto; }
 
@@ -411,23 +357,26 @@ body > footer:not(.box) nav { display: flex; flex-wrap: wrap; gap: 8px 24px; mar
   .wordmark { font-size: 1.7rem; }
   .brand img { width: 40px; height: 40px; }
   .bar nav { gap: 16px; font-size: 0.95rem; }
-  .hero h1 { font-size: 2.35rem; }
+  .hero h1 { font-size: 2.6rem; }
+  .get { min-height: 62px; padding: 0 26px; font-size: 1.15rem; }
+  .hero { padding-top: 8px; }
+  .hero .lede { margin-bottom: 20px; }
+  .stage { width: min(196px, 52vw); }
+  .device { padding: 7px; border-radius: 38px; }
+  .screen { border-radius: 32px; }
+  .mini { width: 24px; height: 24px; font-size: 0.72rem; }
+  .cta { margin-top: 24px; }
+  .wall { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
   .lede { font-size: 1.08rem; }
-  .canvas { margin-inline: -6px; }
-  .tray { gap: 3px; margin-top: 18px; }
-  .left { font-size: 0.75rem; }
   .triptych { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
   .triptych img { transform: none !important; }
-  .paces { grid-template-columns: 1fr; max-width: 320px; margin-inline: auto; }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phones .phone { border-radius: 30px; padding: 6px; }
   .phones .phone img { border-radius: 25px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .board .wash circle { animation-duration: 0.01s; }
-  .board .space.match:not(.painted) { animation: none; fill: #ebeae4; }
-  .well, .brush, .meter span, .print img { transition: none; }
-  .well[aria-pressed="true"] { animation: none; }
-  .num.nudge { animation: none; }
+  .get, .get::after { animation: none; }
+  .roll, .paint, .numbered, .touch, .mini { transition: none; }
+  .print img { transition: none; }
 }

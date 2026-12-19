@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '.gitignore' \
-            --exclude 'tools' --exclude 'README.md' --exclude '_site' ./ _site/
+            --exclude 'README.md' --exclude '_site' ./ _site/
 
       - name: Check every page and local link
         shell: python

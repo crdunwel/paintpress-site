@@ -1,406 +1,186 @@
-// The hero painting. It paints itself, slowly, until someone joins in.
-// Every fill has one cause: a tap, a key or the demo brush. Timers belong to
-// one run and are cancelled together, so a late timer never paints.
+// The hero: a camera roll scrolls by, one photo is picked, traced and painted.
+// One run owns every timer. Leaving the screen ends the run and resets the stage,
+// so a late timer never paints into the next run.
 (() => {
-  const board = document.querySelector(".board");
-  if (!board) return;
-
+  const screen = document.getElementById("screen");
+  if (!screen) return;
   const NS = "http://www.w3.org/2000/svg";
-  const canvas = document.getElementById("canvas");
-  const caption = document.getElementById("caption");
-  const status = document.getElementById("status");
-  const finale = document.getElementById("finale");
-  const help = document.getElementById("help");
-  const doneLabel = document.getElementById("done");
-  const meter = document.getElementById("meter");
+  const grid = document.getElementById("grid");
+  const roll = document.getElementById("roll");
+  const paint = document.getElementById("paint");
+  const art = document.getElementById("art");
+  const lift = document.getElementById("lift");
+  const touch = document.getElementById("touch");
+  const dabs = document.getElementById("dabs");
+  const count = document.getElementById("painted");
+  const bar = document.getElementById("bar");
+  const pots = [...document.querySelectorAll(".mini")];
+  const pick = grid.querySelector(".pick");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const spaces = [...board.querySelectorAll(".space")];
-  const byId = new Map(spaces.map((s) => [s.id, s]));
-  const numbers = new Map([...board.querySelectorAll(".num")].map((t) => [t.dataset.for, t]));
-  const wells = [...document.querySelectorAll(".well")];
-  const paint = {};
-  for (const w of wells) paint[w.dataset.n] = w.style.getPropertyValue("--paint").trim();
-  for (const s of spaces) s.style.setProperty("--paint", paint[s.dataset.n]);
+  // Where the brush lands, in the painting's own 900-point square, and which pot it uses.
+  const strokes = [
+    [0, 110, 110, 180], [0, 150, 440, 185], [0, 790, 190, 190], [0, 120, 790, 175], [0, 810, 810, 160], [0, 660, 60, 150], [0, 830, 470, 130],
+    [3, 450, 560, 230], [3, 460, 760, 240], [3, 800, 610, 170], [3, 440, 250, 180],
+    [5, 300, 420, 150], [5, 600, 430, 150],
+    [1, 440, 370, 75], [2, 450, 460, 62], [4, 520, 880, 130],
+  ];
 
-  // Each pot shows its number in ink or white, whichever reads, and how many spaces are left.
-  const counts = new Map();
-  for (const w of wells) {
-    const [r, g, b] = paint[w.dataset.n].match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16) / 255)
-      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    w.style.setProperty("--num", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.22 ? "#113232" : "#ffffff");
-    const left = document.createElement("small");
-    left.className = "left";
-    left.setAttribute("aria-hidden", "true");
-    w.after(left);
-    counts.set(w.dataset.n, left);
-  }
-  const point = (s) => {
-    const t = numbers.get(s.id);
-    return { x: +t.getAttribute("x"), y: +t.getAttribute("y") };
+  let run = 0;
+  const stale = (token) => token !== run;
+  const wait = (ms, token) => new Promise((resolve, reject) =>
+    setTimeout(() => (stale(token) ? reject(new Error("stale")) : resolve()), ms));
+  const box = (el) => {
+    const a = el.getBoundingClientRect(), s = screen.getBoundingClientRect();
+    return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height };
   };
-  document.getElementById("total").textContent = spaces.length;
+  const at = (el, x, y) => { el.style.transform = `translate(${x}px, ${y}px)`; };
 
-  // On a small screen, numbers grow to stay readable, as far as their space allows.
-  const scale = () => board.clientWidth / 640;
-  function fitNumbers() {
-    const k = scale();
-    for (const t of numbers.values()) {
-      t.dataset.base ??= t.getAttribute("font-size");
-      const base = +t.dataset.base;
-      const room = +t.dataset.room;
-      t.setAttribute("font-size", Math.max(base, Math.min(11 / k, room * 1.75)).toFixed(1));
-    }
-  }
-  fitNumbers();
-
-  // Stripes for the question mark, as in the app.
-  const defs = board.querySelector("defs");
-  defs.insertAdjacentHTML("beforeend",
-    '<pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-    '<rect width="9" height="9" fill="#fffefa"/><rect width="3.2" height="9" fill="rgba(17,50,50,0.16)"/></pattern>');
-
-  const brush = document.createElement("div");
-  brush.className = "brush";
-  brush.setAttribute("aria-hidden", "true");
-  canvas.appendChild(brush);
-
-  let painted = new Set();
-  let order = [];
-  let selected = "1";
-  let mode = "demo"; // demo, player, replay, finished
-  let stripes = false;
-  let timers = new Set();
-  let visible = false;
-  let brushAt = { x: 560, y: 60 };
-
-  const later = (fn, ms) => {
-    const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
-    timers.add(id);
-  };
-  const cancel = () => { for (const id of timers) clearTimeout(id); timers.clear(); };
-  const say = (text) => { status.textContent = text; };
-
-  const remaining = (n) => spaces.filter((s) => s.dataset.n === n && !painted.has(s.id));
-  const nextColor = () => {
-    const all = wells.map((w) => w.dataset.n);
-    const start = all.indexOf(selected);
-    for (let k = 1; k <= all.length; k++) {
-      const n = all[(start + k) % all.length];
-      if (remaining(n).length) return n;
-    }
-    return null;
-  };
-
-  function select(n) {
-    selected = n;
-    for (const w of wells) w.setAttribute("aria-pressed", String(w.dataset.n === n));
-    for (const s of spaces) {
-      const match = s.dataset.n === n && !painted.has(s.id);
-      s.classList.toggle("match", match);
-      s.classList.toggle("striped", match && stripes);
-      numbers.get(s.id).classList.toggle("selected", s.dataset.n === n);
-      if (match) {
-        s.setAttribute("tabindex", "0");
-        s.setAttribute("role", "button");
-        s.setAttribute("aria-label", `Space ${s.id.slice(1)}, paint ${n}`);
-      } else {
-        s.removeAttribute("tabindex");
-        s.removeAttribute("role");
-        s.removeAttribute("aria-label");
-      }
-    }
-    brush.style.setProperty("--brush", paint[n]);
-  }
-
-  function progress() {
-    doneLabel.textContent = painted.size;
-    meter.style.width = `${(100 * painted.size) / spaces.length}%`;
-    for (const w of wells) {
-      const left = remaining(w.dataset.n).length;
-      w.classList.toggle("done", left === 0);
-      counts.get(w.dataset.n).textContent = left;
-    }
-  }
-
-  // A wash spreads from the point of contact and is clipped to its space.
-  function wash(s, x, y, seconds) {
-    if (still.matches) { s.classList.add("painted"); return; }
-    const box = s.getBBox();
-    const r = Math.max(
-      Math.hypot(x - box.x, y - box.y), Math.hypot(x - box.x - box.width, y - box.y),
-      Math.hypot(x - box.x, y - box.y - box.height), Math.hypot(x - box.x - box.width, y - box.y - box.height)) + 14;
-    const clip = document.createElementNS(NS, "clipPath");
-    clip.id = `clip-${s.id}-${Date.now()}`;
-    const shape = document.createElementNS(NS, "path");
-    shape.setAttribute("d", s.getAttribute("d"));
-    clip.appendChild(shape);
-    defs.appendChild(clip);
-    const g = document.createElementNS(NS, "g");
-    g.setAttribute("class", "wash");
-    g.setAttribute("clip-path", `url(#${clip.id})`);
+  function dab(x, y, r, ms, token) {
     const c = document.createElementNS(NS, "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r);
-    c.setAttribute("fill", paint[s.dataset.n]);
-    c.setAttribute("filter", "url(#bloom)");
-    c.style.setProperty("--spread", `${seconds}s`);
-    g.appendChild(c);
-    s.after(g);
-    const settle = () => {
-      if (!g.isConnected) return;
-      s.style.transition = "stroke 0.6s ease";
-      s.classList.add("painted");
-      // The space now holds the same paint, so the wash can go at once.
-      g.remove();
-      clip.remove();
-      setTimeout(() => { s.style.transition = ""; }, 60);
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 0); c.setAttribute("fill", "#fff");
+    dabs.appendChild(c);
+    if (ms <= 0) { c.setAttribute("r", r); return; }
+    const start = performance.now();
+    const step = (now) => {
+      if (stale(token)) return;
+      const t = Math.min(1, (now - start) / ms);
+      c.setAttribute("r", (r * (1 - (1 - t) ** 3)).toFixed(1));
+      if (t < 1) requestAnimationFrame(step);
     };
-    c.addEventListener("animationend", settle, { once: true });
-    setTimeout(settle, seconds * 1000 + 120); // in case the animation never runs
+    requestAnimationFrame(step);
   }
 
-  function fill(s, x, y, by) {
-    if (painted.has(s.id) || mode === "replay" || mode === "finished") return;
-    painted.add(s.id);
-    order.push(s.id);
-    s.classList.remove("match", "striped");
-    s.removeAttribute("tabindex"); s.removeAttribute("role"); s.removeAttribute("aria-label");
-    numbers.get(s.id).classList.add("gone");
-    wash(s, x, y, by === "demo" ? 0.85 : 0.7);
-    progress();
-    if (painted.size === spaces.length) { finish(by); return; }
-    if (remaining(selected).length === 0) {
-      const finished = selected;
-      const n = nextColor();
-      if (by === "player") say(`Paint ${finished} is finished. Paint ${n} is next.`);
-      // Move on only if the painter has not already chosen another paint.
-      later(() => { if (selected === finished) select(nextColor() || finished); }, by === "demo" ? 500 : 350);
-    } else if (by === "player") {
-      say(`${painted.size} of ${spaces.length} painted.`);
+  function reset() {
+    grid.style.transition = "none";
+    grid.style.transform = "none";
+    roll.style.opacity = 1;
+    paint.classList.remove("on");
+    lift.style.transition = "none";
+    lift.style.opacity = 0;
+    pick.style.opacity = 1;
+    touch.className = "touch";
+    dabs.replaceChildren();
+    count.textContent = 0;
+    bar.style.width = "0";
+    pots.forEach((p) => p.classList.remove("on"));
+  }
+
+  function show(n) {
+    count.textContent = n;
+    bar.style.width = `${(100 * n) / 96}%`;
+  }
+
+  async function tap(x, y, token) {
+    at(touch, x, y);
+    touch.classList.add("on");
+    await wait(220, token);
+    touch.classList.add("press");
+    await wait(140, token);
+    touch.classList.remove("press");
+  }
+
+  async function once(token) {
+    reset();
+    await wait(800, token);
+    // Scroll the camera roll until the photo sits near the middle.
+    const p = box(pick);
+    const travel = p.y + p.h / 2 - screen.clientHeight * 0.46;
+    grid.style.transition = "transform 2.6s cubic-bezier(0.18, 0.7, 0.12, 1)";
+    grid.style.transform = `translateY(${-travel}px)`;
+    await wait(2800, token);
+
+    // Tap it, and it lifts out to become the canvas.
+    const from = box(pick);
+    await tap(from.x + from.w / 2, from.y + from.h / 2, token);
+    paint.classList.add("on");
+    const to = box(art);
+    lift.style.transition = "none";
+    lift.style.width = `${from.w}px`;
+    lift.style.height = `${from.h}px`;
+    lift.style.transform = `translate(${from.x}px, ${from.y}px)`;
+    lift.style.opacity = 1;
+    pick.style.opacity = 0;
+    void lift.offsetWidth;
+    lift.style.transition = "transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.85s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.85s cubic-bezier(0.2, 0.8, 0.2, 1)";
+    lift.style.width = `${to.w}px`;
+    lift.style.height = `${to.h}px`;
+    lift.style.transform = `translate(${to.x}px, ${to.y}px)`;
+    touch.classList.remove("on");
+    roll.style.opacity = 0;
+    await wait(1000, token);
+
+    // The photo gives way to its numbered outlines.
+    lift.style.transition = "opacity 1s ease";
+    lift.style.opacity = 0;
+    await wait(1200, token);
+
+    // Paint, one color at a time.
+    const scale = box(art).w / 900;
+    let filled = 0;
+    for (const [pot, x, y, r] of strokes) {
+      pots.forEach((el, i) => el.classList.toggle("on", i === pot));
+      const a = box(art);
+      tap(a.x + x * scale, a.y + y * scale, token).catch(() => {});
+      await wait(240, token);
+      dab(x, y, r, 700, token);
+      filled = Math.min(90, filled + 6);
+      show(filled);
+      await wait(260, token);
     }
+    touch.classList.remove("on");
+    pots.forEach((el) => el.classList.remove("on"));
+    dab(450, 450, 1300, 1100, token);
+    show(96);
+    await wait(3200, token);
+
+    // Back to the top of the camera roll.
+    grid.style.transition = "none";
+    grid.style.transform = "none";
+    pick.style.opacity = 1;
+    roll.style.opacity = 1;
+    paint.classList.remove("on");
+    await wait(900, token);
   }
 
-  function finish(by) {
-    mode = "finished";
-    board.classList.add("finished");
-    if (by === "demo") {
-      later(replay, 1600);
-    } else {
-      say("Finished. The picture is complete.");
-      caption.textContent = "Finished. Watch it replay in the order you painted it.";
-      later(() => { finale.hidden = false; }, still.matches ? 0 : 900);
-    }
+  async function loop() {
+    const token = ++run;
+    try { for (;;) await once(token); } catch { /* a newer run took over */ }
   }
 
-  function clear() {
-    cancel();
-    for (const g of board.querySelectorAll(".wash")) g.remove();
-    for (const c of defs.querySelectorAll("clipPath")) c.remove();
-    for (const s of spaces) {
-      s.style.transition = "none";
-      s.classList.remove("painted", "match", "striped");
-      numbers.get(s.id).classList.remove("gone");
-    }
-    void board.getBoundingClientRect();
-    for (const s of spaces) s.style.transition = "";
-    painted = new Set();
-    board.classList.remove("finished", "replaying");
-    finale.hidden = true;
+  function rest() {
+    // A still picture for Reduce Motion: the photo traced, and half of it painted.
+    run++;
+    reset();
+    roll.style.opacity = 0;
+    paint.classList.add("on");
+    for (const [, x, y, r] of strokes.slice(0, 9)) dab(x, y, r, 0, run);
+    show(54);
   }
 
-  // The finished picture repaints itself in the order it was painted.
-  function replay() {
-    const sequence = order.slice();
-    const wasDemo = mode === "finished" && brush.classList.contains("on");
-    clear();
-    order = sequence;
-    mode = "replay";
-    board.classList.add("replaying");
-    brush.classList.remove("on");
-    finale.hidden = true;
-    const step = Math.max(70, Math.min(160, 5200 / sequence.length));
-    sequence.forEach((id, i) => later(() => {
-      const s = byId.get(id);
-      const p = point(s);
-      painted.add(id);
-      numbers.get(id).classList.add("gone");
-      wash(s, p.x, p.y, 0.45);
-      progress();
-    }, 400 + i * step));
-    later(() => {
-      mode = "finished";
-      board.classList.remove("replaying");
-      board.classList.add("finished");
-      if (wasDemo) later(restartDemo, 4200);
-      else finale.hidden = false;
-    }, 400 + sequence.length * step + 600);
-  }
-
-  function reset(next) {
-    clear();
-    order = [];
-    mode = next;
-    progress();
-    select("1");
-  }
-
-  // The demo brush.
-  function place(p) {
-    const k = scale();
-    const b = board.getBoundingClientRect();
-    const c = canvas.getBoundingClientRect();
-    brush.style.transform = `translate(${b.left - c.left + p.x * k - 11}px, ${b.top - c.top + p.y * k - 28}px)`;
-  }
-
-  function demoStep() {
-    if (mode !== "demo" || !visible || document.hidden) return;
-    const options = remaining(selected);
-    if (!options.length) return;
-    const target = options.reduce((best, s) => {
-      const p = point(s);
-      const d = Math.hypot(p.x - brushAt.x, p.y - brushAt.y);
-      return d < best.d ? { s, d } : best;
-    }, { s: null, d: Infinity }).s;
-    const p = point(target);
-    brushAt = p;
-    brush.classList.add("on");
-    place(p);
-    later(() => {
-      if (mode !== "demo") return;
-      brush.classList.add("dab");
-      fill(target, p.x, p.y, "demo");
-      later(() => brush.classList.remove("dab"), 180);
-      later(demoStep, 700);
-    }, 620);
-  }
-
-  function restartDemo() {
-    if (mode === "player") return;
-    reset("demo");
-    later(demoStep, 900);
-  }
-
-  function takeOver() {
-    if (mode === "player" || (mode === "finished" && !brush.classList.contains("on"))) return;
-    const wasPainting = mode === "demo";
-    cancel();
-    brush.classList.remove("on");
-    if (wasPainting) {
-      mode = "player";
-      select(remaining(selected).length ? selected : nextColor() || "1");
-    } else {
-      reset("player");
-    }
-    caption.textContent = "Your turn. Choose a number, then tap the spaces that match. Hold a space to pick up its color.";
-  }
-
-  // Taps, holds and keys.
-  const toBoard = (e) => {
-    const m = board.getScreenCTM().inverse();
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
-    return { x: p.x, y: p.y };
+  let visible = false;
+  const decide = () => {
+    if (still.matches) { rest(); return; }
+    if (visible && !document.hidden) { if (!screen.dataset.playing) { screen.dataset.playing = "1"; loop(); } }
+    else { run++; delete screen.dataset.playing; reset(); }
   };
-  let press = null;
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; decide(); }, { threshold: 0.3 }).observe(screen);
+  document.addEventListener("visibilitychange", decide);
+  still.addEventListener("change", decide);
+})();
 
-  board.addEventListener("pointerdown", (e) => {
-    takeOver();
-    if (mode !== "player") return;
-    const s = e.target.closest(".space");
-    press = { s, x: e.clientX, y: e.clientY, held: false };
-    if (s && !painted.has(s.id)) {
-      press.timer = setTimeout(() => {
-        if (!press) return;
-        press.held = true;
-        select(s.dataset.n);
-        say(`Picked paint ${s.dataset.n}.`);
-      }, 450);
-    }
-  });
-  board.addEventListener("pointermove", (e) => {
-    if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) { clearTimeout(press.timer); press = null; }
-  });
-  board.addEventListener("pointerup", (e) => {
-    if (!press) return;
-    clearTimeout(press.timer);
-    const { s, held } = press;
-    press = null;
-    if (held || mode !== "player") return;
-    const p = toBoard(e);
-    if (s && s.dataset.n === selected && !painted.has(s.id)) { fill(s, p.x, p.y, "player"); return; }
-    // A tap just beside a small matching space still fills it.
-    const near = remaining(selected).find((m) => { const q = point(m); return Math.hypot(q.x - p.x, q.y - p.y) < Math.max(16, 22 / scale()); });
-    if (near) { fill(near, p.x, p.y, "player"); return; }
-    if (s && !painted.has(s.id)) {
-      const t = numbers.get(s.id);
-      t.classList.remove("nudge"); void t.getBBox(); t.classList.add("nudge");
-      say(`That space takes paint ${s.dataset.n}. Hold it to pick that paint.`);
-    }
-  });
-  board.addEventListener("pointercancel", () => { if (press) clearTimeout(press.timer); press = null; });
-  board.addEventListener("contextmenu", (e) => e.preventDefault());
-
-  board.addEventListener("keydown", (e) => {
-    const s = e.target.closest(".space");
-    if (!s || (e.key !== "Enter" && e.key !== " ")) return;
-    e.preventDefault();
-    takeOver();
-    const p = point(s);
-    fill(s, p.x, p.y, "player");
-    const next = remaining(selected)[0];
-    if (next) next.focus();
-  });
-  board.addEventListener("focusin", takeOver);
-
-  for (const w of wells) {
-    w.addEventListener("click", () => {
-      takeOver();
-      if (mode !== "player") return;
-      select(w.dataset.n);
-      const left = remaining(w.dataset.n).length;
-      say(left ? `Paint ${w.dataset.n}. ${left} ${left === 1 ? "space" : "spaces"} to go.` : `Paint ${w.dataset.n} is finished.`);
+// Until the app has its App Store address, the button says so instead of leading nowhere.
+(() => {
+  for (const button of document.querySelectorAll(".get")) {
+    if (button.dataset.store) { button.href = button.dataset.store; continue; }
+    const label = button.querySelector("span");
+    const text = label.textContent;
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      label.textContent = "Coming soon to the App Store";
+      setTimeout(() => { label.textContent = text; }, 2600);
     });
   }
-
-  help.addEventListener("click", () => {
-    takeOver();
-    stripes = !stripes;
-    help.setAttribute("aria-pressed", String(stripes));
-    select(selected);
-    if (stripes) {
-      const left = remaining(selected).length;
-      say(`${left} ${left === 1 ? "space matches" : "spaces match"} paint ${selected}.`);
-    }
-  });
-
-  document.getElementById("replay").addEventListener("click", () => { mode = "finished"; replay(); });
-  document.getElementById("again").addEventListener("click", () => {
-    reset("player");
-    caption.textContent = "A clean sheet. Choose a number, then tap the spaces that match.";
-  });
-
-  window.addEventListener("resize", () => { place(brushAt); fitNumbers(); });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && mode === "demo" && !timers.size) later(demoStep, 600);
-  });
-
-  // Begin. With reduced motion there is no moving brush: half the picture is
-  // painted and the rest waits for the visitor.
-  select("1");
-  progress();
-  if (still.matches) {
-    mode = "player";
-    const half = spaces.slice().sort((a, b) => a.dataset.n - b.dataset.n).slice(0, Math.floor(spaces.length * 0.55));
-    for (const s of half) { const p = point(s); fill(s, p.x, p.y, "quiet"); }
-    cancel();
-    select(nextColor() || "1");
-    caption.textContent = "Choose a number, then tap a space that matches. Hold a space to pick up its color.";
-    return;
-  }
-  place(brushAt);
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    if (visible && mode === "demo" && !timers.size) later(demoStep, 700);
-  }, { threshold: 0.35 }).observe(board);
 })();
 
 // Films play only while they are on screen, and never with reduced motion.
