@@ -116,6 +116,29 @@ b { font-weight: 700; }
 }
 .hero .lede { color: var(--on-box-muted); margin: 0 auto clamp(26px, 4vw, 40px); max-width: 34rem; }
 
+/* On wide screens the words and the button sit to the left of the phone,
+   so the button stays in view beside the sentence it follows. */
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) auto;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    justify-content: center;
+    column-gap: clamp(56px, 7vw, 110px);
+    text-align: left;
+    padding-top: clamp(24px, 3vw, 40px);
+  }
+  .hero h1 { grid-column: 1; grid-row: 2; margin-inline: 0; font-size: clamp(3.6rem, 6.2vw, 5.8rem); line-height: 1.02; }
+  .hero .lede { grid-column: 1; grid-row: 3; margin: 0; max-width: 30rem; font-size: 1.3rem; }
+  .hero .cta { grid-column: 1; grid-row: 4; justify-items: start; margin-top: clamp(28px, 3vw, 40px); }
+  .hero .stage { grid-column: 2; grid-row: 1 / 6; margin: 0; width: clamp(260px, 23vw, 300px); }
+  .hero .screen { max-height: 72vh; }
+  .wall {
+    -webkit-mask-image: radial-gradient(58% 70% at 50% 52%, transparent 40%, rgba(0, 0, 0, 0.9) 82%), linear-gradient(transparent 6%, #000 22%, #000 82%, transparent);
+            mask-image: radial-gradient(58% 70% at 50% 52%, transparent 40%, rgba(0, 0, 0, 0.9) 82%), linear-gradient(transparent 6%, #000 22%, #000 82%, transparent);
+  }
+}
+
 /* The phone in the middle of the stage. */
 .stage { margin: 0 auto; width: clamp(236px, 22vw, 272px); }
 .device {
