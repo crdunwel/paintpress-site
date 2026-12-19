@@ -6,9 +6,9 @@ The website for PaintPress, a paint-by-numbers game for iPhone and iPad made fro
 - `privacy/`: the privacy policy, the address given in App Store Connect. Its sections match the Privacy page in the app sentence for sentence where they cover the same thing. Change both together.
 - `support/`: answers and how to get in touch, the support address for App Store Connect.
 - `404.html`: shown for any address that does not exist.
-- `styles.css`: the app's paper, inks and paints. `site.js`: the hero painting, and films that play only while on screen.
+- `styles.css`: the look of a paint-by-numbers kit. The hero and the close sit on a deep green box with a linen texture, the picture is a canvas board, and the paints are glossy pots like the app's wells. Everything else is plain paper. `site.js`: the hero painting, and films that play only while on screen.
 - `assets/fonts/`: Lilita One, the app's numerals, with its licence.
-- `assets/video/`: four films recorded from the app on the iPhone simulator, each with a poster frame. `assets/shots/`: screenshots. `assets/styles/`: the eleven Art Style samples from the app.
+- `assets/video/`: four films recorded from the app on the iPhone simulator, each with a poster frame. `assets/shots/`: screenshots. `assets/styles/`: the eleven Art Style samples from the app, shown one at a time. `assets/steps/`: Riviera as a photo, as numbered spaces and as a finished Medium painting, taken from the app.
 - `assets/share/`: `wide.jpg` (1200 x 630) is the only picture each page's tags name, so Messages shows it whole. `square.jpg` is for posting by hand. `source.html` is the page they are pictures of.
 - `robots.txt`, `sitemap.xml`: for search engines. Change `lastmod` when a page changes.
 - `llms.txt`: the same facts in plain Markdown for AI assistants. Keep it true when the app changes.

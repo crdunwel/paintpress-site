@@ -22,6 +22,19 @@
   const paint = {};
   for (const w of wells) paint[w.dataset.n] = w.style.getPropertyValue("--paint").trim();
   for (const s of spaces) s.style.setProperty("--paint", paint[s.dataset.n]);
+
+  // Each pot shows its number in ink or white, whichever reads, and how many spaces are left.
+  const counts = new Map();
+  for (const w of wells) {
+    const [r, g, b] = paint[w.dataset.n].match(/[0-9a-f]{2}/gi).map((h) => parseInt(h, 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    w.style.setProperty("--num", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.22 ? "#113232" : "#ffffff");
+    const left = document.createElement("small");
+    left.className = "left";
+    left.setAttribute("aria-hidden", "true");
+    w.after(left);
+    counts.set(w.dataset.n, left);
+  }
   const point = (s) => {
     const t = numbers.get(s.id);
     return { x: +t.getAttribute("x"), y: +t.getAttribute("y") };
@@ -103,7 +116,11 @@
   function progress() {
     doneLabel.textContent = painted.size;
     meter.style.width = `${(100 * painted.size) / spaces.length}%`;
-    for (const w of wells) w.classList.toggle("done", remaining(w.dataset.n).length === 0);
+    for (const w of wells) {
+      const left = remaining(w.dataset.n).length;
+      w.classList.toggle("done", left === 0);
+      counts.get(w.dataset.n).textContent = left;
+    }
   }
 
   // A wash spreads from the point of contact and is clipped to its space.
@@ -133,7 +150,10 @@
       if (!g.isConnected) return;
       s.style.transition = "stroke 0.6s ease";
       s.classList.add("painted");
-      requestAnimationFrame(() => { g.remove(); clip.remove(); s.style.transition = ""; });
+      // The space now holds the same paint, so the wash can go at once.
+      g.remove();
+      clip.remove();
+      setTimeout(() => { s.style.transition = ""; }, 60);
     };
     c.addEventListener("animationend", settle, { once: true });
     setTimeout(settle, seconds * 1000 + 120); // in case the animation never runs
@@ -227,7 +247,7 @@
   // The demo brush.
   function place(p) {
     const k = scale();
-    brush.style.transform = `translate(${p.x * k - 11}px, ${p.y * k - 28}px)`;
+    brush.style.transform = `translate(${board.offsetLeft + p.x * k - 11}px, ${board.offsetTop + p.y * k - 28}px)`;
   }
 
   function demoStep() {
@@ -397,3 +417,25 @@
     v.addEventListener("error", () => v.closest(".film")?.classList.add("missing"), true);
   });
 })();
+
+// Eleven finishes: one print, chosen from the list.
+(() => {
+  const print = document.getElementById("print");
+  const buttons = document.querySelectorAll(".finish");
+  if (!print || !buttons.length) return;
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+      const src = `/assets/styles/${b.dataset.style}.jpg`;
+      const next = new Image();
+      next.src = src;
+      print.classList.add("fading");
+      next.decode().catch(() => {}).then(() => {
+        print.src = src;
+        print.alt = `The harbour photo in the ${b.textContent} finish.`;
+        print.classList.remove("fading");
+      });
+    });
+  }
+})();
+

@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <title>PaintPress share picture</title>
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../styles.css?v=5">
 <style>
   @font-face { font-family: "Lilita One"; src: url("../fonts/LilitaOne-Regular.ttf"); }
   html, body { margin: 0; height: 100%; overflow: hidden; }
-  body { display: grid; place-items: center; background: #fbf8ef; }
+  body { display: grid; place-items: center; }
   .card { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center; width: 1080px; }
   .brand { gap: 10px; }
   .brand img { width: 76px; height: 76px; }
   .wordmark { font-size: 64px; }
   .wordmark em::after { height: 11px; bottom: -10px; }
   h1 { font-size: 50px; margin: 40px 0 18px; }
-  p { font-size: 25px; color: rgba(17, 50, 50, 0.68); margin: 0; }
-  .frame { padding: 16px; background: #fffdf8; border-radius: 30px; box-shadow: 0 0 0 1px rgba(17,50,50,.12), 0 20px 40px -24px rgba(17,50,50,.4); }
-  .frame .canvas { border-radius: 16px; }
+  p { font-size: 25px; color: var(--on-box-muted); margin: 0; }
+  h1 { font-weight: 900; letter-spacing: -0.03em; }
+  .frame .canvas { padding: 12px; }
   .num { font-size: 15px; }
   body.square .card, body.tall .card { grid-template-columns: 1fr; width: 880px; gap: 40px; text-align: left; }
 </style>
 </head>
-<body>
+<body class="box">
 <div class="card">
   <div>
     <span class="brand"><img src="../drop.png" alt=""><span class="wordmark">Paint<em>Press</em></span></span>

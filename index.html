@@ -98,36 +98,33 @@
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
 
-<header class="wrap bar">
-  <a class="brand" href="/" aria-label="PaintPress home">
-    <img src="/assets/drop.png" alt="" width="44" height="44">
-    <span class="wordmark">Paint<em>Press</em></span>
-  </a>
-  <nav aria-label="Pages">
-    <a href="/support/">Support</a>
-    <a href="/privacy/">Privacy</a>
-  </nav>
-</header>
+<div class="box">
+  <header class="wrap bar">
+    <a class="brand" href="/" aria-label="PaintPress home">
+      <img src="/assets/drop.png" alt="" width="48" height="48">
+      <span class="wordmark">Paint<em>Press</em></span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </header>
 
-<main>
-
-<section class="hero wrap">
-  <div class="pitch">
+  <section class="hero wrap">
     <h1>Paint your own photos, one number at a time.</h1>
-    <p class="lede">PaintPress turns a photo into a paint-by-numbers picture on your iPhone or iPad. Pick a color, tap a space and watch the paint spread.</p>
-  </div>
+    <p class="lede">PaintPress turns a photo into a paint-by-numbers picture on your iPhone or iPad. Pick a paint, tap a space and watch it spread.</p>
 
-  <figure class="easel" id="easel">
-    <div class="easel-top">
-      <span class="count" aria-hidden="true"><b id="done">0</b> / <span id="total">0</span></span>
-      <span class="meter" aria-hidden="true"><span id="meter"></span></span>
-      <button class="round" type="button" id="help" aria-pressed="false" aria-label="Show matching spaces" title="Show matching spaces">?</button>
-    </div>
-    <div class="canvas" id="canvas">
+    <figure class="easel" id="easel">
+      <div class="easel-top">
+        <span class="count" aria-hidden="true"><b id="done">0</b> / <span id="total">0</span></span>
+        <span class="meter" aria-hidden="true"><span id="meter"></span></span>
+        <button class="round" type="button" id="help" aria-pressed="false" aria-label="Show matching spaces" title="Show matching spaces">?</button>
+      </div>
+      <div class="canvas" id="canvas">
 <!-- board:start -->
 <svg class="board" viewBox="0 0 640 480" role="group" aria-label="A picture of a harbour at golden hour, cut into 58 numbered spaces" xmlns="http://www.w3.org/2000/svg">
 <defs><filter id="bloom" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
@@ -193,14 +190,14 @@
 <g class="numbers" aria-hidden="true"><text class="num" data-for="s0" x="89.0" y="42.0" font-size="17.0" data-room="42.4">1</text><text class="num" data-for="s1" x="297.5" y="33.5" font-size="17.0" data-room="34.0">1</text><text class="num" data-for="s2" x="369.5" y="35.0" font-size="17.0" data-room="35.5">1</text><text class="num" data-for="s3" x="575.0" y="45.0" font-size="17.0" data-room="45.5">1</text><text class="num" data-for="s4" x="31.0" y="115.0" font-size="17.0" data-room="31.3">2</text><text class="num" data-for="s5" x="219.0" y="122.0" font-size="17.0" data-room="34.8">2</text><text class="num" data-for="s6" x="298.0" y="112.0" font-size="17.0" data-room="44.5">2</text><text class="num" data-for="s7" x="450.0" y="85.5" font-size="17.0" data-room="23.8">2</text><text class="num" data-for="s8" x="606.0" y="132.5" font-size="17.0" data-room="34.0">2</text><text class="num" data-for="s9" x="166.5" y="185.5" font-size="17.0" data-room="24.0">3</text><text class="num" data-for="s10" x="247.0" y="199.5" font-size="17.0" data-room="43.4">3</text><text class="num" data-for="s11" x="324.5" y="188.0" font-size="17.0" data-room="33.4">3</text><text class="num" data-for="s12" x="514.0" y="189.0" font-size="17.0" data-room="32.5">3</text><text class="num" data-for="s13" x="221.0" y="54.0" font-size="17.0" data-room="21.5">3</text><text class="num" data-for="s14" x="529.0" y="110.0" font-size="17.0" data-room="18.0">3</text><text class="num" data-for="s15" x="105.0" y="143.5" font-size="13.0" data-room="13.7">1</text><text class="num" data-for="s16" x="389.0" y="216.5" font-size="17.0" data-room="38.7">4</text><text class="num" data-for="s17" x="175.0" y="233.5" font-size="17.0" data-room="23.0">5</text><text class="num" data-for="s18" x="261.5" y="271.0" font-size="17.0" data-room="24.5">5</text><text class="num" data-for="s19" x="592.0" y="258.0" font-size="17.0" data-room="37.7">5</text><text class="num" data-for="s20" x="331.5" y="312.5" font-size="16.1" data-room="17.0">6</text><text class="num" data-for="s21" x="452.5" y="312.5" font-size="16.1" data-room="17.0">6</text><text class="num" data-for="s22" x="597.5" y="319.0" font-size="17.0" data-room="23.5">6</text><text class="num" data-for="s23" x="333.5" y="369.5" font-size="17.0" data-room="21.5">7</text><text class="num" data-for="s24" x="448.5" y="374.5" font-size="17.0" data-room="30.9">7</text><text class="num" data-for="s25" x="510.0" y="388.0" font-size="17.0" data-room="18.0">7</text><text class="num" data-for="s26" x="619.5" y="362.5" font-size="17.0" data-room="20.2">7</text><text class="num" data-for="s27" x="322.0" y="422.0" font-size="17.0" data-room="32.0">6</text><text class="num" data-for="s28" x="395.0" y="439.5" font-size="17.0" data-room="40.5">6</text><text class="num" data-for="s29" x="610.0" y="422.0" font-size="17.0" data-room="29.5">6</text><text class="num" data-for="s30" x="389.5" y="310.5" font-size="9.5" data-room="8.0">4</text><text class="num" data-for="s31" x="391.0" y="350.5" font-size="9.5" data-room="8.0">4</text><text class="num" data-for="s32" x="393.0" y="378.5" font-size="9.5" data-room="7.0">4</text><text class="num" data-for="s33" x="487.0" y="428.0" font-size="9.5" data-room="8.5">3</text><text class="num" data-for="s34" x="591.0" y="456.5" font-size="9.5" data-room="8.0">3</text><text class="num" data-for="s35" x="593.0" y="384.5" font-size="9.5" data-room="8.0">1</text><text class="num" data-for="s36" x="487.0" y="361.0" font-size="9.5" data-room="9.5">9</text><text class="num" data-for="s37" x="525.5" y="332.5" font-size="13.2" data-room="13.9">3</text><text class="num" data-for="s38" x="497.0" y="336.5" font-size="9.5" data-room="9.5">2</text><text class="num" data-for="s39" x="22.0" y="279.0" font-size="17.0" data-room="18.8">8</text><text class="num" data-for="s40" x="217.5" y="292.0" font-size="17.0" data-room="19.5">8</text><text class="num" data-for="s41" x="253.5" y="308.0" font-size="10.7" data-room="11.3">8</text><text class="num" data-for="s42" x="51.0" y="425.0" font-size="17.0" data-room="51.5">2</text><text class="num" data-for="s43" x="123.0" y="326.0" font-size="17.0" data-room="27.2">2</text><text class="num" data-for="s44" x="188.5" y="356.5" font-size="17.0" data-room="40.2">2</text><text class="num" data-for="s45" x="267.0" y="363.0" font-size="17.0" data-room="38.7">2</text><text class="num" data-for="s46" x="42.0" y="251.0" font-size="11.9" data-room="12.5">3</text><text class="num" data-for="s47" x="45.0" y="231.0" font-size="9.5" data-room="7.6">9</text><text class="num" data-for="s48" x="89.0" y="255.0" font-size="14.7" data-room="15.5">3</text><text class="num" data-for="s49" x="91.0" y="232.0" font-size="9.5" data-room="7.8">9</text><text class="num" data-for="s50" x="135.0" y="274.0" font-size="10.9" data-room="11.5">3</text><text class="num" data-for="s51" x="138.0" y="255.0" font-size="9.5" data-room="7.6">9</text><text class="num" data-for="s52" x="179.0" y="288.0" font-size="12.8" data-room="13.5">3</text><text class="num" data-for="s53" x="182.0" y="267.0" font-size="9.5" data-room="7.8">9</text><text class="num" data-for="s54" x="89.5" y="368.0" font-size="9.5" data-room="8.5">3</text><text class="num" data-for="s55" x="167.0" y="426.0" font-size="9.5" data-room="8.5">3</text><text class="num" data-for="s56" x="270.5" y="450.5" font-size="16.1" data-room="17.0">7</text><text class="num" data-for="s57" x="312.5" y="466.5" font-size="10.9" data-room="11.5">8</text></g>
 </svg>
 <!-- board:end -->
-      <div class="finale" id="finale" hidden>
-        <p>Finished.</p>
-        <div>
-          <button class="pill" type="button" id="replay">Watch it replay</button>
-          <button class="pill quiet" type="button" id="again">Paint it again</button>
+        <div class="finale" id="finale" hidden>
+          <p>Finished.</p>
+          <div>
+            <button class="pill" type="button" id="replay">Watch it replay</button>
+            <button class="pill quiet" type="button" id="again">Paint it again</button>
+          </div>
         </div>
       </div>
-    </div>
 <!-- tray:start -->
 <ol class="tray" aria-label="Paints">
 <li><button class="well" type="button" data-n="1" style="--paint:#d3e9e3" aria-label="1, Mist"><span>1</span></button></li>
@@ -214,129 +211,124 @@
 <li><button class="well" type="button" data-n="9" style="--paint:#ed523a" aria-label="9, Coral"><span>9</span></button></li>
 </ol>
 <!-- tray:end -->
-    <figcaption id="caption">This picture paints itself until you join in. Choose a number, then tap a space that matches.</figcaption>
-    <p class="visually-hidden" id="status" aria-live="polite"></p>
-  </figure>
+      <figcaption id="caption">This picture paints itself until you join in. Choose a paint, then tap a space with its number.</figcaption>
+      <p class="visually-hidden" id="status" aria-live="polite"></p>
+    </figure>
 
-  <div class="pitch-foot">
-    <div class="actions">
+    <div class="cta">
       <span class="store soon" role="note"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45z"/></svg><span>Coming soon to the App Store</span></span>
+      <p>For iPhone and iPad. Three photos free, then one payment of $4.99.</p>
     </div>
-    <p class="small">For iPhone and iPad. Three photos free, then one payment of $4.99. The gallery is always free.</p>
+  </section>
+</div>
+
+<main>
+
+<section class="turn">
+  <div class="wrap">
+    <h2>Any photo becomes a painting</h2>
+    <p class="lede">Pick a photo and a pace. PaintPress finds the shapes and colors, draws the outlines and numbers every space, all on your phone.</p>
+    <ol class="triptych">
+      <li><img src="/assets/steps/photo.jpg" alt="A photograph of Manarola, a village of colored houses on a cliff above the sea." loading="lazy" width="800" height="600"><span>Your photo</span></li>
+      <li><img src="/assets/steps/numbered.jpg" alt="The same view as numbered outlines on white paper." loading="lazy" width="800" height="600"><span>Numbered spaces</span></li>
+      <li><img src="/assets/steps/painted.jpg" alt="The same view painted in solid colors." loading="lazy" width="800" height="600"><span>Your painting</span></li>
+    </ol>
+    <dl class="paces">
+      <div><dt>Easy</dt><dd><b>100</b> spaces, 12 colors</dd><dd>a few minutes</dd></div>
+      <div><dt>Medium</dt><dd><b>350</b> spaces, 28 colors</dd><dd>5 to 10 minutes</dd></div>
+      <div><dt>Hard</dt><dd><b>900</b> spaces, 48 colors</dd><dd>half an hour or more</dd></div>
+    </dl>
+    <p class="note">Or choose any count from 50 to 1,500 spaces and 8 to 75 colors.</p>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap split">
-    <div>
-      <h2>From photo to painting</h2>
-      <p>Choose a photo and a pace. PaintPress finds the shapes and colors, draws the outlines and numbers every space, all on your device. You see the colors settle into the tray before the first tap.</p>
-      <ul class="paces">
-        <li><b>Easy</b><span>About 100 spaces and 12 colors.</span><em>A few minutes</em></li>
-        <li><b>Medium</b><span>About 350 spaces and 28 colors.</span><em>5–10 minutes</em></li>
-        <li><b>Hard</b><span>About 900 spaces and 48 colors.</span><em>Half an hour or more</em></li>
-      </ul>
-      <p class="small">Or set your own, from 50 to 1,500 spaces and 8 to 75 colors.</p>
-    </div>
-    <div class="film tall">
-      <video muted loop playsinline preload="none" poster="/assets/video/convert.jpg" width="590" height="1280" aria-label="A photo of a harbour is chosen, set to Medium, and becomes a numbered painting.">
-        <source src="/assets/video/convert.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-</section>
-
-<section>
+<section class="play">
   <div class="wrap">
     <h2>Calm, one tap at a time</h2>
-    <p class="lede narrow">Each space takes one solid color. The faint drawing comes into focus as the paint spreads, and each fill has its own sound and a small pattern you can feel.</p>
+    <p class="lede">Each space takes one solid color. The drawing comes into focus as the paint spreads, and every fill has its own sound and a small pattern you can feel.</p>
     <ol class="steps">
       <li class="step">
-        <div class="film"><video muted loop playsinline preload="none" poster="/assets/video/fill.jpg" width="590" height="1280" aria-label="Spaces are tapped one after another and fill with color."><source src="/assets/video/fill.mp4" type="video/mp4"></video></div>
-        <h3>Tap to fill</h3>
+        <div class="phone"><video muted loop playsinline preload="none" poster="/assets/video/fill.jpg" width="590" height="1282" aria-label="Spaces are tapped one after another and fill with color."><source src="/assets/video/fill.mp4" type="video/mp4"></video></div>
+        <h3><span class="pot" style="--paint:#ed523a">1</span>Tap to fill</h3>
         <p>Pick a number in the tray and tap a matching space. A tap just beside a small space still counts. Hold any space to pick up its color.</p>
       </li>
       <li class="step">
-        <div class="film"><video muted loop playsinline preload="none" poster="/assets/video/find.jpg" width="590" height="1280" aria-label="The question mark shows stripes on matching spaces, and Find moves to the nearest one."><source src="/assets/video/find.mp4" type="video/mp4"></video></div>
-        <h3>Find the last spaces</h3>
+        <div class="phone"><video muted loop playsinline preload="none" poster="/assets/video/find.jpg" width="590" height="1282" aria-label="The question mark stripes matching spaces, and Find moves to the nearest one."><source src="/assets/video/find.mp4" type="video/mp4"></video></div>
+        <h3><span class="pot" style="--paint:#ffb82e">2</span>Find the last spaces</h3>
         <p>Tap <b>?</b> to stripe every match, or <b>Find</b> to go to the nearest one. An arrow at the edge points to matches out of view.</p>
       </li>
       <li class="step">
-        <div class="film"><video muted loop playsinline preload="none" poster="/assets/video/replay.jpg" width="590" height="1280" aria-label="A finished painting repaints itself from the first fill to the last."><source src="/assets/video/replay.mp4" type="video/mp4"></video></div>
-        <h3>Watch it replay</h3>
+        <div class="phone"><video muted loop playsinline preload="none" poster="/assets/video/replay.jpg" width="590" height="1282" aria-label="A finished painting repaints itself from the first fill to the last, then plays as a time-lapse to share."><source src="/assets/video/replay.mp4" type="video/mp4"></video></div>
+        <h3><span class="pot" style="--paint:#0daba8">3</span>Watch it replay</h3>
         <p>When the last space is painted, the picture repaints itself in the order you painted it. Share it as a video or a GIF.</p>
       </li>
     </ol>
   </div>
 </section>
 
-<section class="band">
+<section class="finishes">
   <div class="wrap">
-    <h2>Eleven finishes</h2>
-    <p class="lede narrow">Natural keeps the photo close. The others paint it in a style of their own. Pick one in Settings, and each new painting uses it.</p>
-    <ul class="styles" tabindex="0" aria-label="The same harbour photo in each of the eleven finishes">
-      <li><img src="/assets/styles/natural.jpg" alt="" loading="lazy" width="640" height="480"><span>Natural</span></li>
-      <li><img src="/assets/styles/impasto.jpg" alt="" loading="lazy" width="640" height="480"><span>Impasto</span></li>
-      <li><img src="/assets/styles/watercolor.jpg" alt="" loading="lazy" width="640" height="480"><span>Watercolor</span></li>
-      <li><img src="/assets/styles/oil.jpg" alt="" loading="lazy" width="640" height="480"><span>Oil Painting</span></li>
-      <li><img src="/assets/styles/gouache.jpg" alt="" loading="lazy" width="640" height="480"><span>Gouache</span></li>
-      <li><img src="/assets/styles/pastel.jpg" alt="" loading="lazy" width="640" height="480"><span>Soft Pastel</span></li>
-      <li><img src="/assets/styles/pencil.jpg" alt="" loading="lazy" width="640" height="480"><span>Colored Pencil</span></li>
-      <li><img src="/assets/styles/inkWash.jpg" alt="" loading="lazy" width="640" height="480"><span>Ink &amp; Wash</span></li>
-      <li><img src="/assets/styles/knife.jpg" alt="" loading="lazy" width="640" height="480"><span>Palette Knife</span></li>
-      <li><img src="/assets/styles/pointillism.jpg" alt="" loading="lazy" width="640" height="480"><span>Pointillism</span></li>
-      <li><img src="/assets/styles/poster.jpg" alt="" loading="lazy" width="640" height="480"><span>Vintage Poster</span></li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Private by design</h2>
-    <ul class="facts">
-      <li><h3>Your photos stay with you</h3><p>The photo, the drawing and the painting are made on your device and never uploaded. There is no server to send them to.</p></li>
-      <li><h3>No account</h3><p>Nothing to sign up for or sign in to. Open the app and paint.</p></li>
-      <li><h3>No ads, no tracking</h3><p>PaintPress collects no information about you or how you play.</p></li>
-      <li><h3>Shared only when you choose</h3><p>A picture or time-lapse leaves the app only when you tap Share or Save to Photos.</p></li>
-    </ul>
-    <p>The <a href="/privacy/">privacy policy</a> is short.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap split">
-    <div>
-      <h2>Three photos free, then once</h2>
-      <p>Paint three of your own photos and every gallery picture for free. One payment of $4.99 unlocks every photo you want to paint. No subscription and no ads.</p>
-      <p>Paintings are kept on your iPhone or iPad. Pick up where you left off from the <b>Continue</b> picture, or add the <b>Your painting</b> widget to your Home Screen.</p>
+    <div class="finish-text">
+      <h2>Eleven ways to paint it</h2>
+      <p>Natural keeps your photo close. The others paint it in a style of their own. Choose one in Settings and each new painting uses it.</p>
+      <ul class="finish-list" aria-label="Finishes">
+          <li><button type="button" class="finish" data-style="natural" aria-pressed="true">Natural</button></li>
+          <li><button type="button" class="finish" data-style="impasto" aria-pressed="false">Impasto</button></li>
+          <li><button type="button" class="finish" data-style="watercolor" aria-pressed="false">Watercolor</button></li>
+          <li><button type="button" class="finish" data-style="oil" aria-pressed="false">Oil Painting</button></li>
+          <li><button type="button" class="finish" data-style="gouache" aria-pressed="false">Gouache</button></li>
+          <li><button type="button" class="finish" data-style="pastel" aria-pressed="false">Soft Pastel</button></li>
+          <li><button type="button" class="finish" data-style="pencil" aria-pressed="false">Colored Pencil</button></li>
+          <li><button type="button" class="finish" data-style="inkWash" aria-pressed="false">Ink &amp; Wash</button></li>
+          <li><button type="button" class="finish" data-style="knife" aria-pressed="false">Palette Knife</button></li>
+          <li><button type="button" class="finish" data-style="pointillism" aria-pressed="false">Pointillism</button></li>
+          <li><button type="button" class="finish" data-style="poster" aria-pressed="false">Vintage Poster</button></li>
+      </ul>
     </div>
-    <div class="shots">
-      <img src="/assets/shots/iphone-paintings.jpg" alt="The Paintings screen: Paint a photo, the Continue picture at 33 of 47, and finished paintings below." loading="lazy" width="542" height="1180">
-      <img src="/assets/shots/iphone-share.jpg" alt="Share painting, on the Time-lapse tab: the finished Riviera playing, with Share video and Share as a GIF." loading="lazy" width="542" height="1180">
-    </div>
+    <figure class="print">
+      <img id="print" src="/assets/styles/natural.jpg" alt="The harbour photo in the Natural finish." width="1024" height="768">
+    </figure>
   </div>
 </section>
 
-<section class="closing">
+<section class="private">
   <div class="wrap">
-    <h2>Pick a photo. Pick a number. Tap.</h2>
-    <p>PaintPress is coming soon to the App Store for iPhone and iPad.</p>
+    <h2>Your photos never leave your phone.</h2>
+    <p class="lede">The photo, the drawing and the painting are all made on your device. There is no account, no server, no ads and no tracking. A picture leaves PaintPress only when you tap Share or Save to Photos.</p>
+    <p><a href="/privacy/">Read the privacy policy</a></p>
+  </div>
+</section>
+
+<section class="price">
+  <div class="wrap">
+    <div class="price-text">
+      <h2>Three photos free. Then $4.99, once.</h2>
+      <p>Every gallery picture is free, and so are your first three photos. One payment unlocks every photo you want to paint, with no subscription and no ads.</p>
+      <p>Your paintings stay on your iPhone or iPad. Pick up where you left off from the <b>Continue</b> picture, or add the <b>Your painting</b> widget to your Home Screen.</p>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="/assets/shots/iphone-paintings.jpg" alt="The Paintings screen: Paint a photo, the Continue picture at 33 of 47, and finished paintings below." loading="lazy" width="542" height="1180"></div>
+      <div class="phone"><img src="/assets/shots/iphone-share.jpg" alt="Share painting, on the Time-lapse tab: the finished Riviera playing, with Share video and Share as a GIF." loading="lazy" width="542" height="1180"></div>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer>
+<footer class="box closing">
   <div class="wrap">
+    <h2>Pick a photo. Pick a number. Tap.</h2>
+    <p>PaintPress is coming soon to the App Store for iPhone and iPad.</p>
+    <span class="store soon" role="note"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45z"/></svg><span>Coming soon to the App Store</span></span>
     <nav aria-label="More">
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy policy</a>
       <a href="mailto:clayton@platypus.earth?subject=PaintPress">clayton@platypus.earth</a>
     </nav>
-    <p>PaintPress © 2026. The gallery photographs were released for free reuse by their photographers. The line drawing uses Informative Drawings under the MIT License, and the numbers are set in Lilita One under the SIL Open Font License. PaintPress is not connected with or endorsed by Apple. App Store, iPhone and iPad are trademarks of Apple Inc.</p>
+    <p class="fine">PaintPress © 2026. The gallery photographs were released for free reuse by their photographers. The line drawing uses Informative Drawings under the MIT License, and the numbers are set in Lilita One under the SIL Open Font License. PaintPress is not connected with or endorsed by Apple. App Store, iPhone and iPad are trademarks of Apple Inc.</p>
   </div>
 </footer>
 
-<script src="/site.js?v=3" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body>
 </html>
