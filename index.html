@@ -97,7 +97,7 @@
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -118,31 +118,9 @@
     <h1>Paint your memories.</h1>
     <p class="lede">You take thousands of photos. How often do you look at them? Pick one and paint it, one quiet tap at a time.</p>
 
-    <figure class="stage" aria-label="A camera roll scrolls by. A photo of a golden retriever is picked, turns into numbered outlines and fills with paint.">
-      <div class="device">
-        <div class="screen" id="screen">
-          <div class="roll" id="roll">
-            <p class="roll-title">Recents</p>
-            <div class="grid" id="grid"><img src="assets/roll/r00.jpg" alt="" width="240" height="240"><img src="assets/roll/r01.jpg" alt="" width="240" height="240"><img src="assets/roll/r02.jpg" alt="" width="240" height="240"><img src="assets/roll/r03.jpg" alt="" width="240" height="240"><img src="assets/roll/r04.jpg" alt="" width="240" height="240"><img src="assets/roll/r05.jpg" alt="" width="240" height="240"><img src="assets/roll/r06.jpg" alt="" width="240" height="240"><img src="assets/roll/r07.jpg" alt="" width="240" height="240"><img src="assets/roll/r08.jpg" alt="" width="240" height="240"><img src="assets/roll/r09.jpg" alt="" width="240" height="240"><img src="assets/roll/r10.jpg" alt="" width="240" height="240"><img src="assets/roll/r11.jpg" alt="" width="240" height="240"><img src="assets/roll/r12.jpg" alt="" width="240" height="240"><img src="assets/roll/r13.jpg" alt="" width="240" height="240"><img class="pick" src="assets/hero/scout-photo.jpg" alt="" width="240" height="240"><img src="assets/roll/r14.jpg" alt="" width="240" height="240"><img src="assets/roll/r15.jpg" alt="" width="240" height="240"><img src="assets/roll/r16.jpg" alt="" width="240" height="240"><img src="assets/roll/r17.jpg" alt="" width="240" height="240"><img src="assets/roll/r18.jpg" alt="" width="240" height="240"><img src="assets/roll/r19.jpg" alt="" width="240" height="240"><img src="assets/roll/r20.jpg" alt="" width="240" height="240"><img src="assets/roll/r21.jpg" alt="" width="240" height="240"><img src="assets/roll/r22.jpg" alt="" width="240" height="240"></div>
-          </div>
-          <div class="paint" id="paint">
-            <div class="paint-top"><b id="painted">0</b><span> / 96</span><i><i id="bar"></i></i></div>
-            <div class="art" id="art">
-              <img class="numbered" src="assets/hero/scout-numbered.jpg" alt="" width="900" height="900">
-              <svg viewBox="0 0 900 900" aria-hidden="true">
-                <defs>
-                  <filter id="edge" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>
-                  <mask id="wet"><g id="dabs" filter="url(#edge)"></g></mask>
-                </defs>
-                <image href="assets/hero/scout-painted.jpg" width="900" height="900" mask="url(#wet)"/>
-              </svg>
-            </div>
-            <div class="pots" id="pots"><span class="mini" style="--paint:#5f8a3e;--num:#fff">1</span><span class="mini" style="--paint:#232833;--num:#fff">2</span><span class="mini" style="--paint:#c4507a;--num:#fff">3</span><span class="mini" style="--paint:#e9e2d0;--num:#113232">4</span><span class="mini" style="--paint:#7a5a4a;--num:#fff">5</span><span class="mini" style="--paint:#c9a47a;--num:#113232">6</span></div>
-          </div>
-          <img class="lift" id="lift" src="assets/hero/scout-photo.jpg" alt="" width="900" height="900">
-          <span class="touch" id="touch"></span>
-        </div>
-      </div>
+    <figure class="stage">
+      <video class="ad" id="ad" src="assets/ad/paintpress-ad.mp4" poster="assets/ad/poster.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="A 20-second film. A photo of a golden retriever is picked from a camera roll, becomes numbered outlines and is painted one tap at a time."></video>
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path class="wave" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="mute" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     </figure>
 
     <div class="cta">
@@ -252,6 +230,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=11" defer></script>
+<script src="site.js?v=12" defer></script>
 </body>
 </html>

@@ -131,8 +131,7 @@ b { font-weight: 700; }
   .hero h1 { grid-column: 1; grid-row: 2; margin-inline: 0; font-size: clamp(3.6rem, 6.2vw, 5.8rem); line-height: 1.02; }
   .hero .lede { grid-column: 1; grid-row: 3; margin: 0; max-width: 30rem; font-size: 1.3rem; }
   .hero .cta { grid-column: 1; grid-row: 4; justify-items: start; margin-top: clamp(28px, 3vw, 40px); }
-  .hero .stage { grid-column: 2; grid-row: 1 / 6; margin: 0; width: clamp(260px, 23vw, 300px); }
-  .hero .screen { max-height: 72vh; }
+  .hero .stage { grid-column: 2; grid-row: 1 / 6; margin: 0; width: min(clamp(280px, 25vw, 360px), 42vh); }
   .wall {
     -webkit-mask-image: radial-gradient(58% 70% at 50% 52%, transparent 40%, rgba(0, 0, 0, 0.9) 82%), linear-gradient(transparent 6%, #000 22%, #000 82%, transparent);
             mask-image: radial-gradient(58% 70% at 50% 52%, transparent 40%, rgba(0, 0, 0, 0.9) 82%), linear-gradient(transparent 6%, #000 22%, #000 82%, transparent);
@@ -157,82 +156,32 @@ b { font-weight: 700; }
   .closing { margin-bottom: calc(-96px - env(safe-area-inset-bottom)); padding-bottom: calc(40px + 96px + env(safe-area-inset-bottom)); }
 }
 
-/* The phone in the middle of the stage. */
-.stage { margin: 0 auto; width: clamp(236px, 22vw, 272px); }
-.device {
-  padding: 9px;
-  border-radius: 48px;
-  background: linear-gradient(150deg, #34413f, #0d1615 60%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 50px 80px -40px rgba(0, 0, 0, 0.7), 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+/* The ad, as a tall card. It plays muted; the button turns the music on. */
+.stage { position: relative; margin: 0 auto; width: min(clamp(250px, 30vw, 320px), 64vh); }
+.ad {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  background: #0a4542;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 50px 80px -40px rgba(0, 0, 0, 0.75), 0 20px 40px -20px rgba(0, 0, 0, 0.5);
 }
-.screen {
-  position: relative;
-  aspect-ratio: 9 / 19.5;
-  max-height: 60vh;
-  border-radius: 40px;
-  overflow: hidden;
-  background: #fff;
-  isolation: isolate;
+.sound {
+  position: absolute; right: 14px; bottom: 14px;
+  width: 46px; height: 46px; padding: 11px;
+  border: 0; border-radius: 50%;
+  background: rgba(7, 59, 56, 0.72);
+  color: var(--paper);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: transform 0.15s ease, background 0.2s ease;
 }
-.screen::before {
-  content: ""; position: absolute; z-index: 5;
-  top: 9px; left: 50%; width: 31%; height: 22px;
-  transform: translateX(-50%);
-  border-radius: 12px; background: #000;
-}
-
-.roll { position: absolute; inset: 0; padding-top: 42px; transition: opacity 0.5s ease; }
-.roll-title { margin: 0 0 8px 12px; text-align: left; font: 800 1.25rem/1 var(--rounded); color: #111; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; will-change: transform; }
-.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.grid .pick { transition: opacity 0.2s ease; }
-
-.paint {
-  position: absolute; inset: 0;
-  background: var(--paper);
-  display: grid; grid-template-rows: auto 1fr auto;
-  padding: 44px 0 14px;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-.paint.on { opacity: 1; }
-.paint-top { display: flex; align-items: baseline; justify-content: center; gap: 2px; flex-wrap: wrap; color: var(--ink); font: 400 0.95rem/1 var(--numerals); }
-.paint-top span { color: var(--muted); }
-.paint-top > i { flex-basis: 100%; height: 5px; margin: 7px 30px 0; border-radius: 3px; background: rgba(17, 50, 50, 0.1); overflow: hidden; }
-.paint-top > i > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--coral), var(--ochre), var(--lagoon)); border-radius: 3px; }
-.art { position: relative; align-self: center; aspect-ratio: 1; width: 100%; }
-.art img, .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.numbered { transition: opacity 0.6s ease; }
-.pots { display: flex; justify-content: center; gap: 4px; padding: 0 8px; }
-.mini {
-  width: 30px; height: 30px; display: grid; place-items: center;
-  border-radius: var(--blob);
-  background: radial-gradient(120% 120% at 30% 25%, color-mix(in srgb, var(--paint) 80%, #fff), var(--paint) 50%, color-mix(in srgb, var(--paint) 82%, #000));
-  color: var(--num); font: 400 0.85rem/1 var(--numerals);
-  box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.5);
-  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.25s ease;
-}
-.mini.on { transform: translateY(-4px) scale(1.12); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
-
-/* The photo that lifts out of the grid and becomes the canvas. */
-.lift {
-  position: absolute; z-index: 3; left: 0; top: 0;
-  width: 100px; height: 100px; object-fit: cover;
-  opacity: 0; pointer-events: none;
-  transform-origin: 0 0;
-}
-.touch {
-  position: absolute; z-index: 4; left: 0; top: 0;
-  width: 30px; height: 30px; margin: -15px 0 0 -15px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(0, 0, 0, 0.3);
-  opacity: 0; transform: scale(0.6);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
-}
-.touch.on { opacity: 1; transform: scale(1); }
-.touch.press { transform: scale(0.78); }
+.sound:hover { background: rgba(7, 59, 56, 0.9); }
+.sound:active { transform: scale(0.92); }
+.sound:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+.sound svg { display: block; width: 100%; height: 100%; }
+.sound .wave { display: none; }
+.sound[aria-pressed="true"] .wave { display: inline; }
+.sound[aria-pressed="true"] .mute { display: none; }
 
 /* The button: coral, raised, with a light that passes over it. */
 .cta { margin-top: clamp(30px, 4.5vw, 48px); display: grid; justify-items: center; gap: 10px; }
@@ -402,10 +351,8 @@ body > footer:not(.box) nav { display: flex; flex-wrap: wrap; gap: 8px 24px; mar
   .get { min-height: 62px; padding: 0 26px; font-size: 1.15rem; }
   .hero { padding-top: 8px; }
   .hero .lede { margin-bottom: 20px; }
-  .stage { width: min(196px, 52vw); }
-  .device { padding: 7px; border-radius: 38px; }
-  .screen { border-radius: 32px; }
-  .mini { width: 24px; height: 24px; font-size: 0.72rem; }
+  .stage { width: min(250px, 66vw); }
+  .ad { border-radius: 22px; }
   .cta { margin-top: 24px; }
   .wall { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
   .lede { font-size: 1.08rem; }
@@ -418,6 +365,5 @@ body > footer:not(.box) nav { display: flex; flex-wrap: wrap; gap: 8px 24px; mar
 
 @media (prefers-reduced-motion: reduce) {
   .get, .get::after { animation: none; }
-  .roll, .paint, .numbered, .touch, .mini { transition: none; }
   .print img { transition: none; }
 }
