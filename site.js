@@ -247,7 +247,9 @@
   // The demo brush.
   function place(p) {
     const k = scale();
-    brush.style.transform = `translate(${board.offsetLeft + p.x * k - 11}px, ${board.offsetTop + p.y * k - 28}px)`;
+    const b = board.getBoundingClientRect();
+    const c = canvas.getBoundingClientRect();
+    brush.style.transform = `translate(${b.left - c.left + p.x * k - 11}px, ${b.top - c.top + p.y * k - 28}px)`;
   }
 
   function demoStep() {
