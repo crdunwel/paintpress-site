@@ -169,6 +169,17 @@
   still.addEventListener("change", decide);
 })();
 
+// On phones the hero's button floats at the bottom. It steps aside once the
+// closing button is on screen, so there are never two at once.
+(() => {
+  const floating = document.querySelector(".hero .cta");
+  const closing = document.querySelector(".closing .get");
+  if (!floating || !closing || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver((entries) => {
+    floating.classList.toggle("away", entries[0].isIntersecting);
+  }, { threshold: 0.2 }).observe(closing);
+})();
+
 // Until the app has its App Store address, the button says so instead of leading nowhere.
 (() => {
   for (const button of document.querySelectorAll(".get")) {
