@@ -91,3 +91,20 @@ const STORE = "";
   }
 })();
 
+
+// The safety picture: the photos settle into the phone and the lock closes, once,
+// when it comes into view. With reduced motion it is simply shown finished.
+(() => {
+  const safe = document.getElementById("safe");
+  if (!safe || !("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = safe.getBoundingClientRect();
+  if (box.top < innerHeight && box.bottom > 0) return; // already on screen: leave it be
+  safe.setAttribute("data-wait", "");
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    seen.disconnect();
+    requestAnimationFrame(() => safe.removeAttribute("data-wait"));
+  }, { threshold: 0.5 });
+  seen.observe(safe);
+})();
