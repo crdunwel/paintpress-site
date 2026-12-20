@@ -9,7 +9,7 @@
 - Art styles: Natural, Watercolor, Colored Pencil, Oil Painting and Soft Pastel are free. Impasto, Palette Knife, Pointillism, Gouache, Ink & Wash and Vintage Poster come with Premium. Each can be tried on a photo before painting.
 - Help while painting: the question mark stripes every matching space, Find moves to the nearest one, and an arrow at the edge points to matches out of view.
 - When a picture is finished it repaints itself in the order it was painted. It can be shared as a picture, a video or a GIF, or saved to Photos.
-- A Home Screen widget, Your painting, shows the painting in progress.
+- A Home Screen widget, Your painting, shows the painting in progress and its next color, with the paint drop from the app icon in a new pose every few hours.
 - Privacy: photos are converted on the device and never uploaded. No account, no ads, no tracking, no analytics.
 
 ## Pages
