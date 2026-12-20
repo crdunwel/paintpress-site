@@ -36,10 +36,13 @@
   }, { threshold: 0.2 }).observe(closing);
 })();
 
-// Until the app has its App Store address, the button says so instead of leading nowhere.
+// The App Store address, in one place. Paste it here when Apple gives it.
+// Until then the buttons say so instead of leading nowhere.
+const STORE = "";
 (() => {
   for (const button of document.querySelectorAll(".get")) {
-    if (button.dataset.store) { button.href = button.dataset.store; continue; }
+    const address = button.dataset.store || STORE;
+    if (address) { button.href = address; continue; }
     const label = button.querySelector("span");
     const text = label.textContent;
     button.addEventListener("click", (e) => {

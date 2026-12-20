@@ -32,12 +32,11 @@ With a workflow publishing the site, GitHub reads the custom domain from Setting
 
 ## When the app is on the App Store
 
-The app has no App Store address yet. Each page says "Coming soon". When it is approved:
+The pages already read as if the app is out. Only the address is missing. When Apple gives it:
 
-- Replace the `Coming soon to the App Store` note in `index.html` with a link to the App Store address, styled as `.store` without `.soon`.
+- Paste it into `STORE` at the top of the App Store section of `site.js`, and raise the `?v=` number on `site.js` in `index.html`. Every **Get it on the App Store** button then links there. Until then a tap says "Coming soon to the App Store".
 - Add `<meta name="apple-itunes-app" content="app-id=…">` to the home page's head.
 - Add `downloadUrl` and `installUrl` to the app in the home page's JSON-LD.
-- Change the closing section's sentence in `index.html`, and the status line in `llms.txt`.
 
 ## The pictures
 

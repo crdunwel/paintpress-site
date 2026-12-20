@@ -70,9 +70,17 @@
         "priceCurrency": "USD",
         "category": "Free, with one optional purchase"
       },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "In-app purchase",
+        "itemListElement": [
+          { "@type": "Offer", "name": "PaintPress Premium", "description": "Unlimited photos, six more art styles and more than 100 gallery pictures. One payment, shared through Family Sharing. No subscription.", "price": "4.99", "priceCurrency": "USD" }
+        ]
+      },
       "featureList": [
         "Turns your own photos into paint-by-numbers pictures, on the device",
-                "Eleven finishes, from Natural to Vintage Poster",
+        "Eleven art styles, from Natural to Vintage Poster, to try on each photo before painting",
+        "A gallery to start with, and more than 100 pictures in folders with Premium",
         "Find and shape hints for the last few spaces",
         "Every finished picture replays in the order it was painted, to share as a video or a GIF",
         "A Home Screen widget with the painting in progress",
@@ -97,7 +105,7 @@
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 
@@ -171,19 +179,19 @@
   <div class="wrap">
     <div class="finish-text">
       <h2>Eleven ways to paint it</h2>
-      <p>Natural keeps your photo close. The others paint it in a style of their own. Choose one in Settings and each new painting uses it.</p>
-      <ul class="finish-list" aria-label="Finishes">
+      <p>Natural keeps your photo close. The others paint it in a style of their own. Try each one on your photo before you start, and the one you pick stays for your next painting. Five are free, and six come with Premium.</p>
+      <ul class="finish-list" aria-label="Art styles">
           <li><button type="button" class="finish" data-style="natural" aria-pressed="true">Natural</button></li>
-          <li><button type="button" class="finish" data-style="impasto" aria-pressed="false">Impasto</button></li>
           <li><button type="button" class="finish" data-style="watercolor" aria-pressed="false">Watercolor</button></li>
-          <li><button type="button" class="finish" data-style="oil" aria-pressed="false">Oil Painting</button></li>
-          <li><button type="button" class="finish" data-style="gouache" aria-pressed="false">Gouache</button></li>
-          <li><button type="button" class="finish" data-style="pastel" aria-pressed="false">Soft Pastel</button></li>
           <li><button type="button" class="finish" data-style="pencil" aria-pressed="false">Colored Pencil</button></li>
-          <li><button type="button" class="finish" data-style="inkWash" aria-pressed="false">Ink &amp; Wash</button></li>
-          <li><button type="button" class="finish" data-style="knife" aria-pressed="false">Palette Knife</button></li>
-          <li><button type="button" class="finish" data-style="pointillism" aria-pressed="false">Pointillism</button></li>
-          <li><button type="button" class="finish" data-style="poster" aria-pressed="false">Vintage Poster</button></li>
+          <li><button type="button" class="finish" data-style="oil" aria-pressed="false">Oil Painting</button></li>
+          <li><button type="button" class="finish" data-style="pastel" aria-pressed="false">Soft Pastel</button></li>
+          <li><button type="button" class="finish" data-style="impasto" data-premium aria-label="Impasto, Premium" aria-pressed="false">Impasto</button></li>
+          <li><button type="button" class="finish" data-style="knife" data-premium aria-label="Palette Knife, Premium" aria-pressed="false">Palette Knife</button></li>
+          <li><button type="button" class="finish" data-style="pointillism" data-premium aria-label="Pointillism, Premium" aria-pressed="false">Pointillism</button></li>
+          <li><button type="button" class="finish" data-style="gouache" data-premium aria-label="Gouache, Premium" aria-pressed="false">Gouache</button></li>
+          <li><button type="button" class="finish" data-style="inkWash" data-premium aria-label="Ink &amp; Wash, Premium" aria-pressed="false">Ink &amp; Wash</button></li>
+          <li><button type="button" class="finish" data-style="poster" data-premium aria-label="Vintage Poster, Premium" aria-pressed="false">Vintage Poster</button></li>
       </ul>
     </div>
     <figure class="print">
@@ -204,7 +212,7 @@
   <div class="wrap">
     <div class="price-text">
       <h2>Three photos free. Then $4.99, once.</h2>
-      <p>Every gallery picture is free, and so are your first three photos. One payment unlocks every photo you want to paint, with no subscription and no ads.</p>
+      <p>Your first three photos are free, and so are five art styles and a gallery of pictures to start with. PaintPress Premium is one payment of $4.99. It unlocks every photo you want to paint, six more art styles and more than 100 gallery pictures in folders, with new ones in every update. It is shared with your family, with no subscription and no ads.</p>
       <p>Your paintings stay on your iPhone or iPad. Pick up where you left off from the <b>Continue</b> picture, or add the <b>Your painting</b> widget to your Home Screen.</p>
     </div>
     <div class="phones">
@@ -219,7 +227,7 @@
 <footer class="box closing">
   <div class="wrap">
     <h2>Which photo will you paint first?</h2>
-    <p>PaintPress is coming soon for iPhone and iPad.</p>
+    <p>PaintPress is on the App Store for iPhone and iPad.</p>
     <a class="get small-gap" href="#" data-store=""><svg class="apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.05 12.54c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.04-2.74-4.13zM14.46 4.9c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.45z"/></svg><span>Get it on the App Store</span></a>
     <nav aria-label="More">
       <a href="support/">Support</a>
@@ -230,6 +238,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=12" defer></script>
+<script src="site.js?v=13" defer></script>
 </body>
 </html>
