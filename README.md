@@ -32,11 +32,13 @@ With a workflow publishing the site, GitHub reads the custom domain from Setting
 
 ## When the app is on the App Store
 
-The pages already read as if the app is out. Only the address is missing. When Apple gives it:
+The app is on the App Store at https://apps.apple.com/us/app/paintpress-paint-by-numbers/id6849609210 (approved December 21, 2026). The address appears in five places; change them together if it ever changes:
 
-- Paste it into `STORE` at the top of the App Store section of `site.js`, and raise the `?v=` number on `site.js` in `index.html`. Every **Get it on the App Store** button then links there. Until then a tap says "Coming soon to the App Store".
-- Add `<meta name="apple-itunes-app" content="app-id=…">` to the home page's head.
-- Add `downloadUrl` and `installUrl` to the app in the home page's JSON-LD.
+- `STORE` at the top of the App Store section of `site.js`. Raise the `?v=` number on `site.js` in `index.html` after changing it. With no address, a tap on a button says "Coming soon to the App Store".
+- The `href` of both **Get it on the App Store** buttons in `index.html`, so they work without the script.
+- `<meta name="apple-itunes-app" content="app-id=6849609210">` in the home page's head, which shows Safari's banner on iPhone.
+- `downloadUrl` and `installUrl` on the app in the home page's JSON-LD.
+- The status line in `llms.txt`.
 
 ## The pictures
 

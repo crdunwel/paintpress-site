@@ -36,9 +36,9 @@
   }, { threshold: 0.2 }).observe(closing);
 })();
 
-// The App Store address, in one place. Paste it here when Apple gives it.
-// Until then the buttons say so instead of leading nowhere.
-const STORE = "";
+// The App Store address, in one place. The buttons also carry it in their
+// href, so they work without this script. With no address they say so.
+const STORE = "https://apps.apple.com/us/app/paintpress-paint-by-numbers/id6849609210";
 (() => {
   for (const button of document.querySelectorAll(".get")) {
     const address = button.dataset.store || STORE;
